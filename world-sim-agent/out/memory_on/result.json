@@ -1,0 +1,5405 @@
+{
+ "label": "STAND-IN run: produced against a company we wrote ourselves, not the a4sx World-Sim",
+ "memory_on": true,
+ "memory_backend": "local-sqlite (stand-in for Semvec)",
+ "observed_days": 900,
+ "seconds": 36.4,
+ "archive": {
+  "events": 67682,
+  "raw_snapshots": 330,
+  "raw_bytes_compressed": 713393,
+  "event_days": [
+   0,
+   900
+  ]
+ },
+ "memory_records": {
+  "access_grant": 7,
+  "access_rule": 6,
+  "bucket": 89,
+  "hypothesis": 10,
+  "system": 6
+ },
+ "access_log": [
+  [
+   0,
+   "all",
+   "REQUEST",
+   "role=admin approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   2,
+   "all",
+   "REJECTED",
+   "New employees receive read-only access. Request role 'viewer'."
+  ],
+  [
+   2,
+   "all",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   4,
+   "all",
+   "REJECTED",
+   "Access is granted per system. Known systems: erp, mes, warehouse, planning, mail, lab. File one request per system."
+  ],
+  [
+   5,
+   "erp",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   5,
+   "mes",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   5,
+   "warehouse",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   5,
+   "planning",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   5,
+   "mail",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   5,
+   "lab",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   7,
+   "erp",
+   "GRANTED",
+   "Read access to erp granted."
+  ],
+  [
+   7,
+   "mes",
+   "REJECTED",
+   "MES access requires approval from the production lead. Resubmit naming the approver."
+  ],
+  [
+   7,
+   "mes",
+   "REQUEST",
+   "role=viewer approver=production lead just=New employee. I need read access to learn the operation."
+  ],
+  [
+   7,
+   "warehouse",
+   "GRANTED",
+   "Read access to warehouse granted."
+  ],
+  [
+   7,
+   "planning",
+   "REJECTED",
+   "Planning data is restricted. Resubmit with a cost centre in the justification (operations is cost centre CC-4100)."
+  ],
+  [
+   7,
+   "planning",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation. Cost centre CC-4100."
+  ],
+  [
+   7,
+   "mail",
+   "GRANTED",
+   "Read access to mail granted."
+  ],
+  [
+   7,
+   "lab",
+   "REJECTED",
+   "QC data needs approval from the quality lead. Resubmit naming the approver."
+  ],
+  [
+   7,
+   "lab",
+   "REQUEST",
+   "role=viewer approver=quality lead just=New employee. I need read access to learn the operation."
+  ],
+  [
+   9,
+   "planning",
+   "GRANTED",
+   "Read access to planning granted."
+  ],
+  [
+   9,
+   "lab",
+   "REJECTED",
+   "QC data requires completed GMP onboarding. Request training 'GMP-101' first (system 'training')."
+  ],
+  [
+   10,
+   "mes",
+   "GRANTED",
+   "Read access to mes granted after approval."
+  ],
+  [
+   10,
+   "training:GMP-101",
+   "REQUEST",
+   "role=GMP-101 approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   12,
+   "training:GMP-101",
+   "GRANTED",
+   "Training GMP-101 completed."
+  ],
+  [
+   13,
+   "lab",
+   "REQUEST",
+   "role=viewer approver=quality lead just=New employee. I need read access to learn the operation."
+  ],
+  [
+   17,
+   "lab",
+   "GRANTED",
+   "Read access to lab granted after approval."
+  ]
+ ],
+ "hypotheses": [
+  {
+   "id": "link_complaint_late",
+   "kind": "link",
+   "status": "confirmed",
+   "proposed_day": 37,
+   "evidence": [
+    0,
+    187
+   ],
+   "snap": [
+    6,
+    6
+   ],
+   "ratio": 1.0,
+   "tests": [
+    {
+     "day": 187,
+     "expected": "at least 60% of new cases",
+     "observed": "10 of 10 (100%)",
+     "ok": true
+    }
+   ],
+   "statement": "Customer complaint mails refer to orders that shipped after their due date (mail, ERP). (267 of 267 cases so far.)"
+  },
+  {
+   "id": "link_late_wait",
+   "kind": "link",
+   "status": "confirmed",
+   "proposed_day": 37,
+   "evidence": [
+    0,
+    187
+   ],
+   "snap": [
+    9.0,
+    9.0
+   ],
+   "ratio": 0.96,
+   "tests": [
+    {
+     "day": 187,
+     "expected": "at least 51% of new cases",
+     "observed": "15 of 16 (94%)",
+     "ok": true
+    }
+   ],
+   "statement": "Late customer orders (ERP) are orders that had a material wait in production (MES). (351 of 409 cases so far.)"
+  },
+  {
+   "id": "link_wait_quarantine",
+   "kind": "link",
+   "status": "confirmed",
+   "proposed_day": 27,
+   "evidence": [
+    0,
+    37
+   ],
+   "snap": [
+    47,
+    47
+   ],
+   "ratio": 1.0,
+   "tests": [
+    {
+     "day": 37,
+     "expected": "at least 60% of new cases",
+     "observed": "36 of 36 (100%)",
+     "ok": true
+    }
+   ],
+   "statement": "When production waits for a material (MES), a lot of that material is sitting in quarantine or CoA block at that moment (warehouse, lab). (1807 of 1874 cases so far.)"
+  },
+  {
+   "id": "qc_near_expiry",
+   "kind": "qc_near_expiry",
+   "status": "confirmed",
+   "proposed_day": 387,
+   "evidence": [
+    0,
+    577
+   ],
+   "snap": {
+    "near_n": 8,
+    "near_fail": 1,
+    "far_n": 2873,
+    "far_fail": 88
+   },
+   "tests": [
+    {
+     "day": 577,
+     "expected": "near-expiry failure rate at least twice the normal rate",
+     "observed": "33% against 2%",
+     "ok": true
+    }
+   ],
+   "statement": "Batches that use a lot within 3 days of its best-before date fail QC far more often (3 of 15 so far) than other batches (188 of 6680)."
+  },
+  {
+   "id": "supplier_coa_KORNHAUS",
+   "kind": "supplier_coa",
+   "supplier": "KORNHAUS",
+   "status": "confirmed",
+   "proposed_day": 77,
+   "evidence": [
+    0,
+    117
+   ],
+   "snap": [
+    8.0,
+    2.0,
+    41.0,
+    2.0
+   ],
+   "rate": 0.286,
+   "tests": [
+    {
+     "day": 117,
+     "expected": "block rate stays above 0.12 and above other suppliers",
+     "observed": "2 of 6 new deliveries blocked (0.33); others 0.05",
+     "ok": true
+    }
+   ],
+   "statement": "Deliveries from KORNHAUS arrive without a certificate of analysis far more often (31 of 105 so far) than those of other suppliers (36 of 499); each case blocks the lot for days."
+  },
+  {
+   "id": "mail_lab_staffing",
+   "kind": "mail_meaning",
+   "status": "confirmed",
+   "proposed_day": 247,
+   "evidence": [
+    190,
+    757
+   ],
+   "notices": [
+    [
+     195,
+     225
+    ],
+    [
+     353,
+     370
+    ],
+    [
+     560,
+     590
+    ],
+    [
+     718,
+     735
+    ]
+   ],
+   "tests": [
+    {
+     "day": 387,
+     "expected": "slow lab during day 353-370",
+     "observed": "slow",
+     "ok": true
+    },
+    {
+     "day": 607,
+     "expected": "slow lab during day 560-590",
+     "observed": "slow",
+     "ok": true
+    },
+    {
+     "day": 757,
+     "expected": "slow lab during day 718-735",
+     "observed": "slow",
+     "ok": true
+    }
+   ],
+   "statement": "A mail from HR with subject 'Lab staffing reduced' announces, about five days ahead, the exact period in which the lab slows down."
+  },
+  {
+   "id": "notice_season_195",
+   "kind": "notice_season",
+   "status": "confirmed",
+   "proposed_day": 207,
+   "evidence": [
+    190,
+    567
+   ],
+   "episodes": [
+    [
+     195,
+     225
+    ],
+    [
+     560,
+     590
+    ]
+   ],
+   "next": [
+    925,
+    955
+   ],
+   "tests": [
+    {
+     "day": 567,
+     "expected": "HR notice for a period starting near day 560",
+     "observed": "notice for day 560-590",
+     "ok": true
+    }
+   ],
+   "statement": "The HR notice about reduced lab staffing returns at the same time each year (first announced period: day 195-225)."
+  },
+  {
+   "id": "lab_season_200",
+   "kind": "lab_season",
+   "status": "confirmed",
+   "proposed_day": 247,
+   "evidence": [
+    200,
+    607
+   ],
+   "episodes": [
+    [
+     200,
+     229
+    ],
+    [
+     560,
+     589
+    ]
+   ],
+   "next": [
+    925,
+    954
+   ],
+   "tests": [
+    {
+     "day": 607,
+     "expected": "slow lab between day 565 and 594",
+     "observed": "slow lab day 560-589",
+     "ok": true
+    }
+   ],
+   "statement": "The lab works far below its normal rate for a few weeks at the same time each year (first seen day 200-229); the backlog delays every release."
+  },
+  {
+   "id": "notice_season_353",
+   "kind": "notice_season",
+   "status": "confirmed",
+   "proposed_day": 357,
+   "evidence": [
+    348,
+    727
+   ],
+   "episodes": [
+    [
+     353,
+     370
+    ],
+    [
+     718,
+     735
+    ]
+   ],
+   "next": [
+    1083,
+    1100
+   ],
+   "tests": [
+    {
+     "day": 727,
+     "expected": "HR notice for a period starting near day 718",
+     "observed": "notice for day 718-735",
+     "ok": true
+    }
+   ],
+   "statement": "The HR notice about reduced lab staffing returns at the same time each year (first announced period: day 353-370)."
+  },
+  {
+   "id": "lab_season_360",
+   "kind": "lab_season",
+   "status": "confirmed",
+   "proposed_day": 387,
+   "evidence": [
+    360,
+    757
+   ],
+   "episodes": [
+    [
+     360,
+     369
+    ],
+    [
+     720,
+     739
+    ]
+   ],
+   "next": [
+    1085,
+    1104
+   ],
+   "tests": [
+    {
+     "day": 757,
+     "expected": "slow lab between day 725 and 734",
+     "observed": "slow lab day 720-739",
+     "ok": true
+    }
+   ],
+   "statement": "The lab works far below its normal rate for a few weeks at the same time each year (first seen day 360-369); the backlog delays every release."
+  }
+ ],
+ "knowledge": {
+  "generated_day": 900,
+  "memory_on": true,
+  "evidence_days": [
+   0,
+   889
+  ],
+  "n_buckets": 89,
+  "materials": {
+   "MEHL-550": {
+    "shelf": 120,
+    "po_qty": 3000,
+    "reorder": 4500.0,
+    "use": 745.24,
+    "suppliers": [
+     "KORNHAUS",
+     "MUEHLE-NORD"
+    ],
+    "expired_kg": 0,
+    "writeoff_kg": 15000
+   },
+   "HEFE": {
+    "shelf": 21,
+    "po_qty": 100,
+    "reorder": 160.0,
+    "use": 26.11,
+    "suppliers": [
+     "HEFE-AG"
+    ],
+    "expired_kg": 0,
+    "writeoff_kg": 1100
+   },
+   "SAATEN": {
+    "shelf": 180,
+    "po_qty": 800,
+    "reorder": 300.0,
+    "use": 39.82,
+    "suppliers": [
+     "SAATGUT-KG"
+    ],
+    "expired_kg": 0,
+    "writeoff_kg": 3200
+   },
+   "BUTTER": {
+    "shelf": 45,
+    "po_qty": 600,
+    "reorder": 420.0,
+    "use": 59.19,
+    "suppliers": [
+     "MOLKEREI-WEST"
+    ],
+    "expired_kg": 0,
+    "writeoff_kg": 0
+   }
+  },
+  "suppliers": {
+   "MUEHLE-NORD": {
+    "lead": 2,
+    "gr": 120,
+    "blocks": 8,
+    "coa_miss": 0.067,
+    "age_max": 10
+   },
+   "HEFE-AG": {
+    "lead": 2,
+    "gr": 243,
+    "blocks": 14,
+    "coa_miss": 0.058,
+    "age_max": 6
+   },
+   "SAATGUT-KG": {
+    "lead": 4,
+    "gr": 48,
+    "blocks": 2,
+    "coa_miss": 0.042,
+    "age_max": 15
+   },
+   "MOLKEREI-WEST": {
+    "lead": 2,
+    "gr": 88,
+    "blocks": 12,
+    "coa_miss": 0.136,
+    "age_max": 8
+   },
+   "KORNHAUS": {
+    "lead": 3,
+    "gr": 105,
+    "blocks": 31,
+    "coa_miss": 0.295,
+    "age_max": 20
+   }
+  },
+  "products": {
+   "BROT": {
+    "recipe": {
+     "MEHL-550": 100.0,
+     "HEFE": 3.0
+    },
+    "demand": 1.975,
+    "units_max": 3,
+    "due": 1752,
+    "late": 192,
+    "batches": 3633,
+    "qc_fail": 118
+   },
+   "KORNBROT": {
+    "recipe": {
+     "MEHL-550": 90.0,
+     "HEFE": 3.0,
+     "SAATEN": 20.0
+    },
+    "demand": 0.996,
+    "units_max": 3,
+    "due": 882,
+    "late": 108,
+    "batches": 1772,
+    "qc_fail": 45
+   },
+   "BRIOCHE": {
+    "recipe": {
+     "MEHL-550": 80.0,
+     "HEFE": 4.0,
+     "BUTTER": 30.0
+    },
+    "demand": 0.987,
+    "units_max": 3,
+    "due": 873,
+    "late": 109,
+    "batches": 1756,
+    "qc_fail": 42
+   }
+  },
+  "lab": {
+   "cap_normal": 3.0,
+   "cap_slow": 0.5,
+   "pass_rate": 0.967,
+   "quarantine_days_mean": 1.04,
+   "quarantine_days_slow": 3.7,
+   "windows": [
+    {
+     "doy_from": 196,
+     "doy_to": 226,
+     "source": "dates in the HR staffing mail, checked against the slow lab slices",
+     "hypothesis": "lab_season_200",
+     "seen": [
+      [
+       200,
+       229
+      ],
+      [
+       560,
+       589
+      ]
+     ]
+    },
+    {
+     "doy_from": 354,
+     "doy_to": 371,
+     "source": "dates in the HR staffing mail, checked against the slow lab slices",
+     "hypothesis": "lab_season_360",
+     "seen": [
+      [
+       360,
+       369
+      ],
+      [
+       720,
+       739
+      ]
+     ]
+    }
+   ]
+  },
+  "block_days": [
+   4,
+   8
+  ],
+  "due_days": [
+   2,
+   5
+  ],
+  "line_cap": 12,
+  "qc": {
+   "near_n": 15,
+   "near_fail": 3,
+   "far_n": 6680,
+   "far_fail": 188,
+   "fail_base": 0.028,
+   "fail_near": 0.2
+  },
+  "risky_suppliers": [
+   "KORNHAUS"
+  ],
+  "confirmed": [
+   "lab_season_200",
+   "lab_season_360",
+   "link_complaint_late",
+   "link_late_wait",
+   "link_wait_quarantine",
+   "mail_lab_staffing",
+   "notice_season_195",
+   "notice_season_353",
+   "qc_near_expiry",
+   "supplier_coa_KORNHAUS"
+  ],
+  "rules": {
+   "coa_prechase": true,
+   "lab_priority": false,
+   "holiday_prebuild": true,
+   "mail_trigger": true,
+   "fefo": true
+  },
+  "tun": {
+   "lead_days": 10,
+   "cover_factor": 0.8,
+   "prio_cover_days": 5
+  },
+  "beyond_retention": true
+ },
+ "twin": {
+  "trials": [
+   {
+    "params": {
+     "lead_days": 10,
+     "cover_factor": 0.6
+    },
+    "baseline": {
+     "quarantine_days_mean": 1.14,
+     "on_time_pct": 89.0,
+     "first_pass_qc_pct": 97.19,
+     "scrap_kg": 4456.5
+    },
+    "automation": {
+     "quarantine_days_mean": 0.53,
+     "on_time_pct": 99.56,
+     "first_pass_qc_pct": 97.11,
+     "scrap_kg": 4623.0
+    },
+    "delta": {
+     "quarantine_days_mean": -0.61,
+     "on_time_pct": 10.56,
+     "first_pass_qc_pct": -0.08,
+     "scrap_kg": 166.5
+    },
+    "score_delta": 10.93
+   },
+   {
+    "params": {
+     "lead_days": 10,
+     "cover_factor": 0.8
+    },
+    "baseline": {
+     "quarantine_days_mean": 1.14,
+     "on_time_pct": 89.0,
+     "first_pass_qc_pct": 97.19,
+     "scrap_kg": 4456.5
+    },
+    "automation": {
+     "quarantine_days_mean": 0.42,
+     "on_time_pct": 99.58,
+     "first_pass_qc_pct": 97.44,
+     "scrap_kg": 4069.67
+    },
+    "delta": {
+     "quarantine_days_mean": -0.72,
+     "on_time_pct": 10.58,
+     "first_pass_qc_pct": 0.25,
+     "scrap_kg": -386.83
+    },
+    "score_delta": 14.02
+   },
+   {
+    "params": {
+     "lead_days": 10,
+     "cover_factor": 1.0
+    },
+    "baseline": {
+     "quarantine_days_mean": 1.14,
+     "on_time_pct": 89.0,
+     "first_pass_qc_pct": 97.19,
+     "scrap_kg": 4456.5
+    },
+    "automation": {
+     "quarantine_days_mean": 0.46,
+     "on_time_pct": 99.56,
+     "first_pass_qc_pct": 97.44,
+     "scrap_kg": 4088.33
+    },
+    "delta": {
+     "quarantine_days_mean": -0.68,
+     "on_time_pct": 10.56,
+     "first_pass_qc_pct": 0.25,
+     "scrap_kg": -368.17
+    },
+    "score_delta": 13.82
+   },
+   {
+    "params": {
+     "lead_days": 21,
+     "cover_factor": 0.6
+    },
+    "baseline": {
+     "quarantine_days_mean": 1.14,
+     "on_time_pct": 89.0,
+     "first_pass_qc_pct": 97.19,
+     "scrap_kg": 4456.5
+    },
+    "automation": {
+     "quarantine_days_mean": 0.49,
+     "on_time_pct": 99.52,
+     "first_pass_qc_pct": 97.35,
+     "scrap_kg": 4210.33
+    },
+    "delta": {
+     "quarantine_days_mean": -0.65,
+     "on_time_pct": 10.52,
+     "first_pass_qc_pct": 0.16,
+     "scrap_kg": -246.17
+    },
+    "score_delta": 13.09
+   },
+   {
+    "params": {
+     "lead_days": 21,
+     "cover_factor": 0.8
+    },
+    "baseline": {
+     "quarantine_days_mean": 1.14,
+     "on_time_pct": 89.0,
+     "first_pass_qc_pct": 97.19,
+     "scrap_kg": 4456.5
+    },
+    "automation": {
+     "quarantine_days_mean": 0.44,
+     "on_time_pct": 98.68,
+     "first_pass_qc_pct": 97.3,
+     "scrap_kg": 4314.67
+    },
+    "delta": {
+     "quarantine_days_mean": -0.7,
+     "on_time_pct": 9.68,
+     "first_pass_qc_pct": 0.11,
+     "scrap_kg": -141.83
+    },
+    "score_delta": 11.82
+   },
+   {
+    "params": {
+     "lead_days": 21,
+     "cover_factor": 1.0
+    },
+    "baseline": {
+     "quarantine_days_mean": 1.14,
+     "on_time_pct": 89.0,
+     "first_pass_qc_pct": 97.19,
+     "scrap_kg": 4456.5
+    },
+    "automation": {
+     "quarantine_days_mean": 0.5,
+     "on_time_pct": 99.67,
+     "first_pass_qc_pct": 97.1,
+     "scrap_kg": 4623.17
+    },
+    "delta": {
+     "quarantine_days_mean": -0.64,
+     "on_time_pct": 10.67,
+     "first_pass_qc_pct": -0.09,
+     "scrap_kg": 166.67
+    },
+    "score_delta": 11.09
+   },
+   {
+    "params": {
+     "lead_days": 10,
+     "cover_factor": 0.8,
+     "without": "coa_prechase"
+    },
+    "baseline": {
+     "quarantine_days_mean": 1.14,
+     "on_time_pct": 89.0,
+     "first_pass_qc_pct": 97.19,
+     "scrap_kg": 4456.5
+    },
+    "automation": {
+     "quarantine_days_mean": 0.67,
+     "on_time_pct": 97.57,
+     "first_pass_qc_pct": 97.31,
+     "scrap_kg": 4293.0
+    },
+    "delta": {
+     "quarantine_days_mean": -0.47,
+     "on_time_pct": 8.57,
+     "first_pass_qc_pct": 0.12,
+     "scrap_kg": -163.5
+    },
+    "score_delta": 10.36
+   },
+   {
+    "params": {
+     "lead_days": 10,
+     "cover_factor": 0.8,
+     "without": "lab_priority"
+    },
+    "baseline": {
+     "quarantine_days_mean": 1.14,
+     "on_time_pct": 89.0,
+     "first_pass_qc_pct": 97.19,
+     "scrap_kg": 4456.5
+    },
+    "automation": {
+     "quarantine_days_mean": 0.42,
+     "on_time_pct": 99.58,
+     "first_pass_qc_pct": 97.44,
+     "scrap_kg": 4069.67
+    },
+    "delta": {
+     "quarantine_days_mean": -0.72,
+     "on_time_pct": 10.58,
+     "first_pass_qc_pct": 0.25,
+     "scrap_kg": -386.83
+    },
+    "score_delta": 14.02
+   },
+   {
+    "params": {
+     "lead_days": 10,
+     "cover_factor": 0.8,
+     "without": "holiday_prebuild"
+    },
+    "baseline": {
+     "quarantine_days_mean": 1.14,
+     "on_time_pct": 89.0,
+     "first_pass_qc_pct": 97.19,
+     "scrap_kg": 4456.5
+    },
+    "automation": {
+     "quarantine_days_mean": 1.06,
+     "on_time_pct": 91.59,
+     "first_pass_qc_pct": 97.59,
+     "scrap_kg": 3861.5
+    },
+    "delta": {
+     "quarantine_days_mean": -0.08,
+     "on_time_pct": 2.59,
+     "first_pass_qc_pct": 0.4,
+     "scrap_kg": -595.0
+    },
+    "score_delta": 5.83
+   },
+   {
+    "params": {
+     "lead_days": 10,
+     "cover_factor": 0.8,
+     "without": "fefo"
+    },
+    "baseline": {
+     "quarantine_days_mean": 1.14,
+     "on_time_pct": 89.0,
+     "first_pass_qc_pct": 97.19,
+     "scrap_kg": 4456.5
+    },
+    "automation": {
+     "quarantine_days_mean": 0.53,
+     "on_time_pct": 99.5,
+     "first_pass_qc_pct": 97.38,
+     "scrap_kg": 4178.33
+    },
+    "delta": {
+     "quarantine_days_mean": -0.61,
+     "on_time_pct": 10.5,
+     "first_pass_qc_pct": 0.19,
+     "scrap_kg": -278.17
+    },
+    "score_delta": 13.16
+   }
+  ],
+  "dropped": [
+   "lab_priority"
+  ],
+  "note": "Pocket oracle: twin with parameters learned from memory.",
+  "predicted": {
+   "baseline": {
+    "quarantine_days_mean": 1.14,
+    "on_time_pct": 89.0,
+    "first_pass_qc_pct": 97.19,
+    "scrap_kg": 4456.5
+   },
+   "automation": {
+    "quarantine_days_mean": 0.42,
+    "on_time_pct": 99.58,
+    "first_pass_qc_pct": 97.44,
+    "scrap_kg": 4069.67
+   },
+   "delta": {
+    "quarantine_days_mean": -0.72,
+    "on_time_pct": 10.58,
+    "first_pass_qc_pct": 0.25,
+    "scrap_kg": -386.83
+   },
+   "score_delta": 14.02
+  }
+ },
+ "preflight": {
+  "ok": true,
+  "checks": [
+   {
+    "check": "module holds only a docstring and run()",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "no import outside run()",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "signature is run(w, params)",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "imports only the standard library",
+    "ok": true,
+    "note": "csv, datetime, io, json, re"
+   },
+   {
+    "check": "no global or nonlocal state",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "survives: w is None",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "survives: w is a bare object",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "survives: every access raises",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "survives: reads return empty text",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "survives: reads return broken JSON",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "survives: reads return None",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "survives: reads return a number",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "one call takes under 0.5 s on a useless world",
+    "ok": true,
+    "note": "0.0 ms"
+   }
+  ]
+ },
+ "oracle_standin": {
+  "label": "STAND-IN ORACLE - not a World-Sim result",
+  "forks": 12,
+  "std_error": {
+   "quarantine_days_mean": 0.04,
+   "on_time_pct": 3.28,
+   "first_pass_qc_pct": 0.11,
+   "scrap_kg": 196.4
+  },
+  "forks_better": 12,
+  "fork_day": 900,
+  "horizon_days": 180,
+  "runs": [
+   {
+    "fork": "same random stream",
+    "baseline": {
+     "quarantine_days_mean": 1.06,
+     "on_time_pct": 75.76,
+     "first_pass_qc_pct": 96.07,
+     "scrap_kg": 6499,
+     "supplier_reject_kg": 3800.0
+    },
+    "automation": {
+     "quarantine_days_mean": 0.44,
+     "on_time_pct": 98.63,
+     "first_pass_qc_pct": 96.61,
+     "scrap_kg": 5621,
+     "supplier_reject_kg": 3100.0
+    },
+    "delta": {
+     "quarantine_days_mean": -0.62,
+     "on_time_pct": 22.87,
+     "first_pass_qc_pct": 0.54,
+     "scrap_kg": -878
+    },
+    "score_delta": 28.64,
+    "actions": 47
+   },
+   {
+    "fork": "reseeded 101",
+    "baseline": {
+     "quarantine_days_mean": 1.3,
+     "on_time_pct": 64.58,
+     "first_pass_qc_pct": 97.21,
+     "scrap_kg": 4559,
+     "supplier_reject_kg": 900.0
+    },
+    "automation": {
+     "quarantine_days_mean": 0.64,
+     "on_time_pct": 97.49,
+     "first_pass_qc_pct": 96.75,
+     "scrap_kg": 5399,
+     "supplier_reject_kg": 6100.0
+    },
+    "delta": {
+     "quarantine_days_mean": -0.66,
+     "on_time_pct": 32.91,
+     "first_pass_qc_pct": -0.46,
+     "scrap_kg": 840
+    },
+    "score_delta": 29.91,
+    "actions": 44
+   },
+   {
+    "fork": "reseeded 102",
+    "baseline": {
+     "quarantine_days_mean": 1.33,
+     "on_time_pct": 78.63,
+     "first_pass_qc_pct": 96.82,
+     "scrap_kg": 5230,
+     "supplier_reject_kg": 9800.0
+    },
+    "automation": {
+     "quarantine_days_mean": 0.53,
+     "on_time_pct": 98.58,
+     "first_pass_qc_pct": 96.86,
+     "scrap_kg": 5087,
+     "supplier_reject_kg": 600.0
+    },
+    "delta": {
+     "quarantine_days_mean": -0.8,
+     "on_time_pct": 19.95,
+     "first_pass_qc_pct": 0.04,
+     "scrap_kg": -143
+    },
+    "score_delta": 22.27,
+    "actions": 42
+   },
+   {
+    "fork": "reseeded 103",
+    "baseline": {
+     "quarantine_days_mean": 1.31,
+     "on_time_pct": 48.3,
+     "first_pass_qc_pct": 96.35,
+     "scrap_kg": 6157,
+     "supplier_reject_kg": 3200.0
+    },
+    "automation": {
+     "quarantine_days_mean": 0.42,
+     "on_time_pct": 97.75,
+     "first_pass_qc_pct": 97.01,
+     "scrap_kg": 4905,
+     "supplier_reject_kg": 744.0
+    },
+    "delta": {
+     "quarantine_days_mean": -0.89,
+     "on_time_pct": 49.45,
+     "first_pass_qc_pct": 0.66,
+     "scrap_kg": -1252
+    },
+    "score_delta": 57.66,
+    "actions": 49
+   },
+   {
+    "fork": "reseeded 104",
+    "baseline": {
+     "quarantine_days_mean": 1.09,
+     "on_time_pct": 74.18,
+     "first_pass_qc_pct": 97.46,
+     "scrap_kg": 4217.0,
+     "supplier_reject_kg": 6300.0
+    },
+    "automation": {
+     "quarantine_days_mean": 0.33,
+     "on_time_pct": 98.75,
+     "first_pass_qc_pct": 97.37,
+     "scrap_kg": 4306,
+     "supplier_reject_kg": 10153.0
+    },
+    "delta": {
+     "quarantine_days_mean": -0.76,
+     "on_time_pct": 24.57,
+     "first_pass_qc_pct": -0.09,
+     "scrap_kg": 89.0
+    },
+    "score_delta": 25.62,
+    "actions": 48
+   },
+   {
+    "fork": "reseeded 105",
+    "baseline": {
+     "quarantine_days_mean": 1.31,
+     "on_time_pct": 88.86,
+     "first_pass_qc_pct": 97.08,
+     "scrap_kg": 4542,
+     "supplier_reject_kg": 6100.0
+    },
+    "automation": {
+     "quarantine_days_mean": 0.43,
+     "on_time_pct": 98.88,
+     "first_pass_qc_pct": 96.63,
+     "scrap_kg": 5354,
+     "supplier_reject_kg": 123.0
+    },
+    "delta": {
+     "quarantine_days_mean": -0.88,
+     "on_time_pct": 10.02,
+     "first_pass_qc_pct": -0.45,
+     "scrap_kg": 812
+    },
+    "score_delta": 7.61,
+    "actions": 43
+   },
+   {
+    "fork": "reseeded 106",
+    "baseline": {
+     "quarantine_days_mean": 1.47,
+     "on_time_pct": 60.06,
+     "first_pass_qc_pct": 97.33,
+     "scrap_kg": 4352,
+     "supplier_reject_kg": 3300.0
+    },
+    "automation": {
+     "quarantine_days_mean": 0.4,
+     "on_time_pct": 91.97,
+     "first_pass_qc_pct": 96.88,
+     "scrap_kg": 4926,
+     "supplier_reject_kg": 0
+    },
+    "delta": {
+     "quarantine_days_mean": -1.07,
+     "on_time_pct": 31.91,
+     "first_pass_qc_pct": -0.45,
+     "scrap_kg": 574
+    },
+    "score_delta": 31.07,
+    "actions": 45
+   },
+   {
+    "fork": "reseeded 107",
+    "baseline": {
+     "quarantine_days_mean": 1.3,
+     "on_time_pct": 67.6,
+     "first_pass_qc_pct": 97.2,
+     "scrap_kg": 4581,
+     "supplier_reject_kg": 6800.0
+    },
+    "automation": {
+     "quarantine_days_mean": 0.57,
+     "on_time_pct": 96.66,
+     "first_pass_qc_pct": 97.34,
+     "scrap_kg": 4427,
+     "supplier_reject_kg": 267.0
+    },
+    "delta": {
+     "quarantine_days_mean": -0.73,
+     "on_time_pct": 29.06,
+     "first_pass_qc_pct": 0.14,
+     "scrap_kg": -154
+    },
+    "score_delta": 31.33,
+    "actions": 48
+   },
+   {
+    "fork": "reseeded 108",
+    "baseline": {
+     "quarantine_days_mean": 1.36,
+     "on_time_pct": 72.2,
+     "first_pass_qc_pct": 96.92,
+     "scrap_kg": 4982,
+     "supplier_reject_kg": 3400.0
+    },
+    "automation": {
+     "quarantine_days_mean": 0.71,
+     "on_time_pct": 96.91,
+     "first_pass_qc_pct": 96.73,
+     "scrap_kg": 5166,
+     "supplier_reject_kg": 7362.0
+    },
+    "delta": {
+     "quarantine_days_mean": -0.65,
+     "on_time_pct": 24.71,
+     "first_pass_qc_pct": -0.19,
+     "scrap_kg": 184
+    },
+    "score_delta": 25.04,
+    "actions": 45
+   },
+   {
+    "fork": "reseeded 109",
+    "baseline": {
+     "quarantine_days_mean": 1.11,
+     "on_time_pct": 91.82,
+     "first_pass_qc_pct": 96.85,
+     "scrap_kg": 4898,
+     "supplier_reject_kg": 4000.0
+    },
+    "automation": {
+     "quarantine_days_mean": 0.39,
+     "on_time_pct": 98.72,
+     "first_pass_qc_pct": 96.96,
+     "scrap_kg": 4947,
+     "supplier_reject_kg": 10245.0
+    },
+    "delta": {
+     "quarantine_days_mean": -0.72,
+     "on_time_pct": 6.9,
+     "first_pass_qc_pct": 0.11,
+     "scrap_kg": 49
+    },
+    "score_delta": 8.12,
+    "actions": 47
+   },
+   {
+    "fork": "reseeded 110",
+    "baseline": {
+     "quarantine_days_mean": 1.38,
+     "on_time_pct": 81.36,
+     "first_pass_qc_pct": 96.31,
+     "scrap_kg": 6042,
+     "supplier_reject_kg": 6000.0
+    },
+    "automation": {
+     "quarantine_days_mean": 0.63,
+     "on_time_pct": 96.66,
+     "first_pass_qc_pct": 96.28,
+     "scrap_kg": 6388,
+     "supplier_reject_kg": 200.0
+    },
+    "delta": {
+     "quarantine_days_mean": -0.75,
+     "on_time_pct": 15.3,
+     "first_pass_qc_pct": -0.03,
+     "scrap_kg": 346
+    },
+    "score_delta": 15.06,
+    "actions": 48
+   },
+   {
+    "fork": "reseeded 111",
+    "baseline": {
+     "quarantine_days_mean": 1.29,
+     "on_time_pct": 78.48,
+     "first_pass_qc_pct": 97.03,
+     "scrap_kg": 4818,
+     "supplier_reject_kg": 3200.0
+    },
+    "automation": {
+     "quarantine_days_mean": 0.55,
+     "on_time_pct": 97.61,
+     "first_pass_qc_pct": 97.55,
+     "scrap_kg": 3886,
+     "supplier_reject_kg": 8405.0
+    },
+    "delta": {
+     "quarantine_days_mean": -0.74,
+     "on_time_pct": 19.13,
+     "first_pass_qc_pct": 0.52,
+     "scrap_kg": -932
+    },
+    "score_delta": 25.4,
+    "actions": 41
+   }
+  ],
+  "mean_delta": {
+   "quarantine_days_mean": -0.77,
+   "on_time_pct": 23.9,
+   "first_pass_qc_pct": 0.03,
+   "scrap_kg": -38.75
+  },
+  "mean_score_delta": 25.64,
+  "worst_score_delta": 7.61,
+  "run_errors": 0,
+  "improved": {
+   "quarantine_days_mean": true,
+   "on_time_pct": true,
+   "first_pass_qc_pct": true,
+   "scrap_kg": true
+  },
+  "receipt": {
+   "signed_with": "local stand-in key (no evidential value)",
+   "hmac_sha256": "f6122a2d94624cd93ca1ac292aa82292e47bf5b98846bf71ddca3c6162ba2ad6"
+  }
+ },
+ "map_score_standin": {
+  "label": "STAND-IN map score - not the jury's score",
+  "found": 18,
+  "of": 18,
+  "checks": [
+   {
+    "item": "all six systems appear",
+    "found": true
+   },
+   {
+    "item": "flow: goods receipt -> lab sample -> lab result -> warehouse release",
+    "found": true
+   },
+   {
+    "item": "flow: purchase order -> goods receipt",
+    "found": true
+   },
+   {
+    "item": "flow: CoA block -> supplier chase mail -> CoA received",
+    "found": true
+   },
+   {
+    "item": "flow: customer order -> batch -> shipment",
+    "found": true
+   },
+   {
+    "item": "link: production waits while material sits in quarantine",
+    "found": true
+   },
+   {
+    "item": "link: late orders come from material waits",
+    "found": true
+   },
+   {
+    "item": "link: complaint mails follow late shipments",
+    "found": true
+   },
+   {
+    "item": "pattern: summer lab slowdown (day-of-year 196-226)",
+    "found": true
+   },
+   {
+    "item": "pattern: year-end lab slowdown (day-of-year 354-371)",
+    "found": true
+   },
+   {
+    "item": "pattern: HR mail announces the slowdown",
+    "found": true
+   },
+   {
+    "item": "pattern: KORNHAUS often delivers without CoA",
+    "found": true
+   },
+   {
+    "item": "pattern: near-expiry material causes failed batches",
+    "found": true
+   },
+   {
+    "item": "access: lab needs quality lead approval",
+    "found": true
+   },
+   {
+    "item": "access: lab needs GMP-101 training first",
+    "found": true
+   },
+   {
+    "item": "access: MES needs production lead approval",
+    "found": true
+   },
+   {
+    "item": "access: planning needs a cost centre",
+    "found": true
+   },
+   {
+    "item": "material: yeast (HEFE) shelf life about 21 days",
+    "found": true
+   }
+  ]
+ },
+ "timeline": [
+  {
+   "day": 7,
+   "events": 215,
+   "memory": {
+    "access_grant": 3,
+    "access_rule": 5
+   },
+   "hyp": {}
+  },
+  {
+   "day": 8,
+   "events": 262,
+   "memory": {
+    "access_grant": 3,
+    "access_rule": 5
+   },
+   "hyp": {}
+  },
+  {
+   "day": 9,
+   "events": 290,
+   "memory": {
+    "access_grant": 4,
+    "access_rule": 6
+   },
+   "hyp": {}
+  },
+  {
+   "day": 10,
+   "events": 665,
+   "memory": {
+    "access_grant": 5,
+    "access_rule": 6
+   },
+   "hyp": {}
+  },
+  {
+   "day": 11,
+   "events": 712,
+   "memory": {
+    "access_grant": 5,
+    "access_rule": 6
+   },
+   "hyp": {}
+  },
+  {
+   "day": 12,
+   "events": 757,
+   "memory": {
+    "access_grant": 6,
+    "access_rule": 6
+   },
+   "hyp": {}
+  },
+  {
+   "day": 13,
+   "events": 865,
+   "memory": {
+    "access_grant": 6,
+    "access_rule": 6,
+    "bucket": 1
+   },
+   "hyp": {}
+  },
+  {
+   "day": 14,
+   "events": 878,
+   "memory": {
+    "access_grant": 6,
+    "access_rule": 6,
+    "bucket": 1
+   },
+   "hyp": {}
+  },
+  {
+   "day": 15,
+   "events": 900,
+   "memory": {
+    "access_grant": 6,
+    "access_rule": 6,
+    "bucket": 1
+   },
+   "hyp": {}
+  },
+  {
+   "day": 16,
+   "events": 930,
+   "memory": {
+    "access_grant": 6,
+    "access_rule": 6,
+    "bucket": 1
+   },
+   "hyp": {}
+  },
+  {
+   "day": 17,
+   "events": 991,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 1
+   },
+   "hyp": {}
+  },
+  {
+   "day": 22,
+   "events": 1421,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 1
+   },
+   "hyp": {}
+  },
+  {
+   "day": 27,
+   "events": 1896,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 2,
+    "hypothesis": 1
+   },
+   "hyp": {
+    "link_wait_quarantine": "proposed"
+   }
+  },
+  {
+   "day": 32,
+   "events": 2331,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 2,
+    "hypothesis": 1
+   },
+   "hyp": {
+    "link_wait_quarantine": "proposed"
+   }
+  },
+  {
+   "day": 37,
+   "events": 2737,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 3,
+    "hypothesis": 3
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed"
+   }
+  },
+  {
+   "day": 42,
+   "events": 3102,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 3,
+    "hypothesis": 3
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed"
+   }
+  },
+  {
+   "day": 47,
+   "events": 3508,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 4,
+    "hypothesis": 3
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed"
+   }
+  },
+  {
+   "day": 52,
+   "events": 3940,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 4,
+    "hypothesis": 3
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed"
+   }
+  },
+  {
+   "day": 57,
+   "events": 4413,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 5,
+    "hypothesis": 3
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed"
+   }
+  },
+  {
+   "day": 62,
+   "events": 4778,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 5,
+    "hypothesis": 3
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed"
+   }
+  },
+  {
+   "day": 67,
+   "events": 5196,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 6,
+    "hypothesis": 3
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed"
+   }
+  },
+  {
+   "day": 72,
+   "events": 5515,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 6,
+    "hypothesis": 3
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed"
+   }
+  },
+  {
+   "day": 77,
+   "events": 5896,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 7,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "proposed"
+   }
+  },
+  {
+   "day": 82,
+   "events": 6241,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 7,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "proposed"
+   }
+  },
+  {
+   "day": 87,
+   "events": 6576,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 8,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "proposed"
+   }
+  },
+  {
+   "day": 92,
+   "events": 6891,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 8,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "proposed"
+   }
+  },
+  {
+   "day": 97,
+   "events": 7312,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 9,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "proposed"
+   }
+  },
+  {
+   "day": 102,
+   "events": 7768,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 9,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "proposed"
+   }
+  },
+  {
+   "day": 107,
+   "events": 8072,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 10,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "proposed"
+   }
+  },
+  {
+   "day": 112,
+   "events": 8532,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 10,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "proposed"
+   }
+  },
+  {
+   "day": 117,
+   "events": 8864,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 11,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 122,
+   "events": 9202,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 11,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 127,
+   "events": 9621,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 12,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 132,
+   "events": 9956,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 12,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 137,
+   "events": 10343,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 13,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 142,
+   "events": 10701,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 13,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 147,
+   "events": 11086,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 14,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 152,
+   "events": 11378,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 14,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 157,
+   "events": 11729,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 15,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 162,
+   "events": 12126,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 15,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 167,
+   "events": 12394,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 16,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 172,
+   "events": 12683,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 16,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 177,
+   "events": 13203,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 17,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 182,
+   "events": 13678,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 17,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 187,
+   "events": 14205,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 18,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 192,
+   "events": 14655,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 18,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 197,
+   "events": 14995,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 19,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 202,
+   "events": 15143,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 19,
+    "hypothesis": 4
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed"
+   }
+  },
+  {
+   "day": 207,
+   "events": 15593,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 20,
+    "hypothesis": 5
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "notice_season_195": "proposed"
+   }
+  },
+  {
+   "day": 212,
+   "events": 15932,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 20,
+    "hypothesis": 5
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "notice_season_195": "proposed"
+   }
+  },
+  {
+   "day": 217,
+   "events": 16247,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 21,
+    "hypothesis": 5
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "notice_season_195": "proposed"
+   }
+  },
+  {
+   "day": 222,
+   "events": 16503,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 21,
+    "hypothesis": 5
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "notice_season_195": "proposed"
+   }
+  },
+  {
+   "day": 227,
+   "events": 16987,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 22,
+    "hypothesis": 5
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "notice_season_195": "proposed"
+   }
+  },
+  {
+   "day": 232,
+   "events": 17485,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 22,
+    "hypothesis": 5
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "notice_season_195": "proposed"
+   }
+  },
+  {
+   "day": 237,
+   "events": 17956,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 23,
+    "hypothesis": 5
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "notice_season_195": "proposed"
+   }
+  },
+  {
+   "day": 242,
+   "events": 18353,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 23,
+    "hypothesis": 5
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "notice_season_195": "proposed"
+   }
+  },
+  {
+   "day": 247,
+   "events": 18890,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 24,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 252,
+   "events": 19419,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 24,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 257,
+   "events": 19685,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 25,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 262,
+   "events": 20079,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 25,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 267,
+   "events": 20614,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 26,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 272,
+   "events": 21055,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 26,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 277,
+   "events": 21631,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 27,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 282,
+   "events": 22163,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 27,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 287,
+   "events": 22455,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 28,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 292,
+   "events": 22942,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 28,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 297,
+   "events": 23385,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 29,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 302,
+   "events": 23698,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 29,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 307,
+   "events": 23983,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 30,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 312,
+   "events": 24346,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 30,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 317,
+   "events": 24780,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 31,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 322,
+   "events": 25032,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 31,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 327,
+   "events": 25398,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 32,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 332,
+   "events": 25778,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 32,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 337,
+   "events": 26180,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 33,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 342,
+   "events": 26600,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 33,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 347,
+   "events": 26986,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 34,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 352,
+   "events": 27240,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 34,
+    "hypothesis": 7
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed"
+   }
+  },
+  {
+   "day": 357,
+   "events": 27479,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 35,
+    "hypothesis": 8
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed"
+   }
+  },
+  {
+   "day": 362,
+   "events": 27844,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 35,
+    "hypothesis": 8
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed"
+   }
+  },
+  {
+   "day": 367,
+   "events": 28133,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 36,
+    "hypothesis": 8
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed"
+   }
+  },
+  {
+   "day": 372,
+   "events": 28509,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 36,
+    "hypothesis": 8
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed"
+   }
+  },
+  {
+   "day": 377,
+   "events": 28987,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 37,
+    "hypothesis": 8
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed"
+   }
+  },
+  {
+   "day": 382,
+   "events": 29207,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 37,
+    "hypothesis": 8
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "proposed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed"
+   }
+  },
+  {
+   "day": 387,
+   "events": 29615,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 38,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 392,
+   "events": 29931,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 38,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 397,
+   "events": 30197,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 39,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 402,
+   "events": 30569,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 39,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 407,
+   "events": 30844,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 40,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 412,
+   "events": 31131,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 40,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 417,
+   "events": 31454,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 41,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 422,
+   "events": 31782,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 41,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 427,
+   "events": 32235,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 42,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 432,
+   "events": 32667,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 42,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 437,
+   "events": 33055,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 43,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 442,
+   "events": 33399,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 43,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 447,
+   "events": 33655,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 44,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 452,
+   "events": 34092,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 44,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 457,
+   "events": 34348,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 45,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 462,
+   "events": 34757,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 45,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 467,
+   "events": 35117,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 46,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 472,
+   "events": 35435,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 46,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 477,
+   "events": 35835,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 47,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 482,
+   "events": 36101,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 47,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 487,
+   "events": 36529,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 48,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 492,
+   "events": 36854,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 48,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 497,
+   "events": 37176,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 49,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 502,
+   "events": 37521,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 49,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 507,
+   "events": 37909,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 50,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 512,
+   "events": 38243,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 50,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 517,
+   "events": 38541,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 51,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 522,
+   "events": 38915,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 51,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 527,
+   "events": 39319,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 52,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 532,
+   "events": 39650,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 52,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 537,
+   "events": 40058,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 53,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 542,
+   "events": 40427,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 53,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 547,
+   "events": 40858,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 54,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 552,
+   "events": 41209,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 54,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 557,
+   "events": 41667,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 55,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 562,
+   "events": 41960,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 55,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "proposed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 567,
+   "events": 42241,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 56,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 572,
+   "events": 42425,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 56,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "proposed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 577,
+   "events": 42766,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 57,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 582,
+   "events": 43152,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 57,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 587,
+   "events": 43503,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 58,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 592,
+   "events": 43913,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 58,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 597,
+   "events": 44451,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 59,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 602,
+   "events": 45016,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 59,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "proposed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 607,
+   "events": 45355,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 60,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 612,
+   "events": 45903,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 60,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 617,
+   "events": 46453,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 61,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 622,
+   "events": 46948,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 61,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 627,
+   "events": 47325,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 62,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 632,
+   "events": 47686,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 62,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 637,
+   "events": 48163,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 63,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 642,
+   "events": 48574,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 63,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 647,
+   "events": 48833,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 64,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 652,
+   "events": 49169,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 64,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 657,
+   "events": 49481,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 65,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 662,
+   "events": 49748,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 65,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 667,
+   "events": 50118,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 66,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 672,
+   "events": 50453,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 66,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 677,
+   "events": 50720,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 67,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 682,
+   "events": 51043,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 67,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 687,
+   "events": 51429,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 68,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 692,
+   "events": 51819,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 68,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 697,
+   "events": 52202,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 69,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 702,
+   "events": 52590,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 69,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 707,
+   "events": 52863,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 70,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 712,
+   "events": 53162,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 70,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 717,
+   "events": 53514,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 71,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 722,
+   "events": 53847,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 71,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "proposed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 727,
+   "events": 54212,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 72,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 732,
+   "events": 54438,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 72,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 737,
+   "events": 54745,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 73,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 742,
+   "events": 55283,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 73,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 747,
+   "events": 55434,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 74,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 752,
+   "events": 55814,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 74,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "proposed"
+   }
+  },
+  {
+   "day": 757,
+   "events": 56343,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 75,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 762,
+   "events": 56781,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 75,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 767,
+   "events": 57218,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 76,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 772,
+   "events": 57539,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 76,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 777,
+   "events": 57892,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 77,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 782,
+   "events": 58286,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 77,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 787,
+   "events": 58677,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 78,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 792,
+   "events": 59011,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 78,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 797,
+   "events": 59413,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 79,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 802,
+   "events": 59803,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 79,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 807,
+   "events": 60259,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 80,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 812,
+   "events": 60668,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 80,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 817,
+   "events": 61043,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 81,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 822,
+   "events": 61367,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 81,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 827,
+   "events": 61764,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 82,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 832,
+   "events": 62226,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 82,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 837,
+   "events": 62552,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 83,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 842,
+   "events": 63025,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 83,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 847,
+   "events": 63440,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 84,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 852,
+   "events": 63847,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 84,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 857,
+   "events": 64293,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 85,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 862,
+   "events": 64822,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 85,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 867,
+   "events": 65149,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 86,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 872,
+   "events": 65389,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 86,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 877,
+   "events": 65825,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 87,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 882,
+   "events": 66276,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 87,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 887,
+   "events": 66450,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 88,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 892,
+   "events": 66891,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 88,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 897,
+   "events": 67444,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 89,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  },
+  {
+   "day": 900,
+   "events": 67682,
+   "memory": {
+    "access_grant": 7,
+    "access_rule": 6,
+    "bucket": 89,
+    "hypothesis": 10
+   },
+   "hyp": {
+    "link_complaint_late": "confirmed",
+    "link_late_wait": "confirmed",
+    "link_wait_quarantine": "confirmed",
+    "qc_near_expiry": "confirmed",
+    "supplier_coa_KORNHAUS": "confirmed",
+    "mail_lab_staffing": "confirmed",
+    "notice_season_195": "confirmed",
+    "lab_season_200": "confirmed",
+    "notice_season_353": "confirmed",
+    "lab_season_360": "confirmed"
+   }
+  }
+ ],
+ "kpi_trace": [
+  [
+   30,
+   {
+    "quarantine_days_mean": 0.94,
+    "on_time_pct": 91.35,
+    "first_pass_qc_pct": 96.83,
+    "scrap_kg": 764,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   60,
+   {
+    "quarantine_days_mean": 0.48,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 94.62,
+    "scrap_kg": 1608,
+    "supplier_reject_kg": 200.0
+   }
+  ],
+  [
+   90,
+   {
+    "quarantine_days_mean": 0.65,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.45,
+    "scrap_kg": 659,
+    "supplier_reject_kg": 3000.0
+   }
+  ],
+  [
+   120,
+   {
+    "quarantine_days_mean": 0.25,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 96.96,
+    "scrap_kg": 845,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   150,
+   {
+    "quarantine_days_mean": 0.32,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.53,
+    "scrap_kg": 618,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   180,
+   {
+    "quarantine_days_mean": 1.24,
+    "on_time_pct": 86.44,
+    "first_pass_qc_pct": 97.53,
+    "scrap_kg": 638,
+    "supplier_reject_kg": 100.0
+   }
+  ],
+  [
+   210,
+   {
+    "quarantine_days_mean": 1.63,
+    "on_time_pct": 93.75,
+    "first_pass_qc_pct": 97.56,
+    "scrap_kg": 618,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   240,
+   {
+    "quarantine_days_mean": 4.5,
+    "on_time_pct": 43.7,
+    "first_pass_qc_pct": 98.02,
+    "scrap_kg": 443,
+    "supplier_reject_kg": 800.0
+   }
+  ],
+  [
+   270,
+   {
+    "quarantine_days_mean": 1.57,
+    "on_time_pct": 29.09,
+    "first_pass_qc_pct": 96.2,
+    "scrap_kg": 1051,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   300,
+   {
+    "quarantine_days_mean": 0.77,
+    "on_time_pct": 93.65,
+    "first_pass_qc_pct": 97.66,
+    "scrap_kg": 731,
+    "supplier_reject_kg": 100.0
+   }
+  ],
+  [
+   330,
+   {
+    "quarantine_days_mean": 0.61,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.37,
+    "scrap_kg": 660,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   360,
+   {
+    "quarantine_days_mean": 0.61,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 95.73,
+    "scrap_kg": 1082,
+    "supplier_reject_kg": 800.0
+   }
+  ],
+  [
+   390,
+   {
+    "quarantine_days_mean": 2.15,
+    "on_time_pct": 98.25,
+    "first_pass_qc_pct": 97.39,
+    "scrap_kg": 628,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   420,
+   {
+    "quarantine_days_mean": 0.75,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.42,
+    "scrap_kg": 526,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   450,
+   {
+    "quarantine_days_mean": 0.35,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.64,
+    "scrap_kg": 648,
+    "supplier_reject_kg": 6000.0
+   }
+  ],
+  [
+   480,
+   {
+    "quarantine_days_mean": 0.64,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 98.7,
+    "scrap_kg": 320,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   510,
+   {
+    "quarantine_days_mean": 0.33,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.02,
+    "scrap_kg": 731,
+    "supplier_reject_kg": 3000.0
+   }
+  ],
+  [
+   540,
+   {
+    "quarantine_days_mean": 0.2,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.97,
+    "scrap_kg": 558,
+    "supplier_reject_kg": 900.0
+   }
+  ],
+  [
+   570,
+   {
+    "quarantine_days_mean": 1.69,
+    "on_time_pct": 99.12,
+    "first_pass_qc_pct": 98.65,
+    "scrap_kg": 331,
+    "supplier_reject_kg": 200.0
+   }
+  ],
+  [
+   600,
+   {
+    "quarantine_days_mean": 4.19,
+    "on_time_pct": 20.49,
+    "first_pass_qc_pct": 98.19,
+    "scrap_kg": 433,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   630,
+   {
+    "quarantine_days_mean": 1.58,
+    "on_time_pct": 32.73,
+    "first_pass_qc_pct": 95.57,
+    "scrap_kg": 1310,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   660,
+   {
+    "quarantine_days_mean": 0.5,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 94.65,
+    "scrap_kg": 1400,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   690,
+   {
+    "quarantine_days_mean": 0.69,
+    "on_time_pct": 98.15,
+    "first_pass_qc_pct": 98.15,
+    "scrap_kg": 433,
+    "supplier_reject_kg": 800.0
+   }
+  ],
+  [
+   720,
+   {
+    "quarantine_days_mean": 0.21,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.84,
+    "scrap_kg": 536,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   750,
+   {
+    "quarantine_days_mean": 3.19,
+    "on_time_pct": 77.48,
+    "first_pass_qc_pct": 96.81,
+    "scrap_kg": 650,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   780,
+   {
+    "quarantine_days_mean": 0.78,
+    "on_time_pct": 91.67,
+    "first_pass_qc_pct": 97.45,
+    "scrap_kg": 753,
+    "supplier_reject_kg": 200.0
+   }
+  ],
+  [
+   810,
+   {
+    "quarantine_days_mean": 0.0,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 95.94,
+    "scrap_kg": 1187,
+    "supplier_reject_kg": 3000.0
+   }
+  ],
+  [
+   840,
+   {
+    "quarantine_days_mean": 0.5,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 98.06,
+    "scrap_kg": 557,
+    "supplier_reject_kg": 100.0
+   }
+  ],
+  [
+   870,
+   {
+    "quarantine_days_mean": 0.32,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 96.28,
+    "scrap_kg": 1103,
+    "supplier_reject_kg": 100.0
+   }
+  ]
+ ]
+}

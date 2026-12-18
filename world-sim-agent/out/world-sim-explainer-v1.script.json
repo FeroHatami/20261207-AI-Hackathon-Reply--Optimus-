@@ -1,0 +1,62 @@
+[
+ {
+  "id": "intro",
+  "text": "An AI agent starts at a company it knows nothing about. Six separate systems, and no manual. It watches for nine hundred simulated days, and has to work out how the place really runs.",
+  "dur": 9.23
+ },
+ {
+  "id": "caution",
+  "text": "One caution first. Every number on this page comes from a practice company we built ourselves, not from the real competition.",
+  "dur": 5.92
+ },
+ {
+  "id": "headline",
+  "text": "The headline: using what the agent remembered, orders shipped on time rose by about twenty four points. The same agent without memory improved nothing.",
+  "dur": 7.11
+ },
+ {
+  "id": "late",
+  "text": "Why was the company late? At the same times each year, on-time delivery collapses. The grey bands are weeks when the lab is short of staff. The agent worked that out by itself.",
+  "dur": 8.39
+ },
+ {
+  "id": "forks",
+  "text": "To test it, we copied the company twelve times, and ran each copy with and without the automation. It helped in all twelve.",
+  "dur": 5.69
+ },
+ {
+  "id": "grew",
+  "text": "The agent does not trust a guess. A claim only counts once a prediction it made comes true later. Ten claims passed.",
+  "dur": 5.4
+ },
+ {
+  "id": "rules",
+  "text": "Only confirmed claims switch on a rule. Four rules are on, and one was dropped because it did not help.",
+  "dur": 4.67
+ },
+ {
+  "id": "claims",
+  "text": "These are the claims. Each one links two systems: a complaint mail to a late order, a late order to a material stuck waiting for the lab.",
+  "dur": 6.26
+ },
+ {
+  "id": "map",
+  "text": "From memory, it draws how work flows across all six systems, from purchase order to shipment.",
+  "dur": 4.2
+ },
+ {
+  "id": "access",
+  "text": "It had no access at the start. It asked the helpdesk, read each refusal, and fixed its request until every system opened.",
+  "dur": 5.93
+ },
+ {
+  "id": "auto",
+  "text": "What it hands in is one small function. It runs once a day and acts on what was learned, like chasing missing certificates early.",
+  "dur": 5.91
+ },
+ {
+  "id": "close",
+  "text": "Watch, remember, test, then act. Next step: the real company.",
+  "dur": 2.92
+ }
+]

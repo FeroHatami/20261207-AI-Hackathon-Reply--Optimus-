@@ -1,0 +1,419 @@
+{
+ "label": "STAND-IN run: produced against a company we wrote ourselves, not the a4sx World-Sim",
+ "generated_day": 900,
+ "memory_on": false,
+ "evidence_days": [
+  850,
+  889
+ ],
+ "pattern_records": 4,
+ "systems": [
+  {
+   "id": "erp",
+   "format": "JSON documents",
+   "access": "not recorded in memory",
+   "activities": {
+    "customer_order": 177,
+    "goods_receipt": 29,
+    "purchase_order": 29,
+    "shipment": 159,
+    "writeoff_qc_reject": 1
+   }
+  },
+  {
+   "id": "lab",
+   "format": "LIMS log lines",
+   "access": "not recorded in memory",
+   "activities": {
+    "coa_block": 3,
+    "coa_received": 2,
+    "result_fail": 1,
+    "result_pass": 27,
+    "sample_received": 29
+   }
+  },
+  {
+   "id": "mail",
+   "format": "mbox mailbox",
+   "access": "not recorded in memory",
+   "activities": {
+    "coa_chase": 3,
+    "coa_reply": 2,
+    "complaint_late": 5
+   }
+  },
+  {
+   "id": "mes",
+   "format": "pipe-separated log with its own day counter",
+   "access": "not recorded in memory",
+   "activities": {
+    "batch_end_fail": 7,
+    "batch_end_pass": 159,
+    "batch_start": 159,
+    "wait_material": 33
+   }
+  },
+  {
+   "id": "planning",
+   "format": "CSV (semicolon, ISO weeks)",
+   "access": "not recorded in memory",
+   "activities": {}
+  },
+  {
+   "id": "warehouse",
+   "format": "CSV (semicolon, German dates and decimals; comma for movements)",
+   "access": "not recorded in memory",
+   "activities": {
+    "block": 3,
+    "issue": 27,
+    "receipt": 29,
+    "reject": 1,
+    "release": 27,
+    "unblock": 2
+   }
+  }
+ ],
+ "flows": [
+  {
+   "from": "mes:batch_end_pass",
+   "to": "mes:batch_start",
+   "n": 155,
+   "mean_days": 0.0,
+   "cross_system": false
+  },
+  {
+   "from": "mes:batch_start",
+   "to": "erp:shipment",
+   "n": 148,
+   "mean_days": 0.1,
+   "cross_system": true
+  },
+  {
+   "from": "erp:customer_order",
+   "to": "mes:batch_end_pass",
+   "n": 140,
+   "mean_days": 0.1,
+   "cross_system": true
+  },
+  {
+   "from": "erp:customer_order",
+   "to": "mes:wait_material",
+   "n": 33,
+   "mean_days": 0.5,
+   "cross_system": true
+  },
+  {
+   "from": "erp:purchase_order",
+   "to": "erp:goods_receipt",
+   "n": 29,
+   "mean_days": 2.6,
+   "cross_system": false
+  },
+  {
+   "from": "erp:goods_receipt",
+   "to": "warehouse:receipt",
+   "n": 29,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "warehouse:receipt",
+   "to": "lab:sample_received",
+   "n": 29,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "warehouse:release",
+   "to": "warehouse:issue",
+   "n": 27,
+   "mean_days": 2.8,
+   "cross_system": false
+  },
+  {
+   "from": "lab:result_pass",
+   "to": "warehouse:release",
+   "n": 27,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "lab:sample_received",
+   "to": "lab:result_pass",
+   "n": 25,
+   "mean_days": 0.0,
+   "cross_system": false
+  },
+  {
+   "from": "mes:wait_material",
+   "to": "mes:batch_end_pass",
+   "n": 14,
+   "mean_days": 3.4,
+   "cross_system": false
+  },
+  {
+   "from": "erp:customer_order",
+   "to": "mes:batch_end_fail",
+   "n": 4,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "mes:batch_end_fail",
+   "to": "mes:batch_start",
+   "n": 4,
+   "mean_days": 0.0,
+   "cross_system": false
+  },
+  {
+   "from": "mes:batch_start",
+   "to": "mail:complaint_late",
+   "n": 4,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "mail:complaint_late",
+   "to": "erp:shipment",
+   "n": 4,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "mes:batch_start",
+   "to": "mes:batch_end_fail",
+   "n": 3,
+   "mean_days": 0.0,
+   "cross_system": false
+  },
+  {
+   "from": "mes:batch_end_fail",
+   "to": "erp:shipment",
+   "n": 3,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "lab:sample_received",
+   "to": "lab:coa_block",
+   "n": 3,
+   "mean_days": 0.0,
+   "cross_system": false
+  },
+  {
+   "from": "lab:coa_block",
+   "to": "warehouse:block",
+   "n": 3,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "warehouse:block",
+   "to": "mail:coa_chase",
+   "n": 3,
+   "mean_days": 0.0,
+   "cross_system": true
+  }
+ ],
+ "claims": [
+  {
+   "id": "link_complaint_late",
+   "kind": "link",
+   "statement": "Customer complaint mails refer to orders that shipped after their due date (mail, ERP). (5 of 5 cases so far.)",
+   "status": "proposed",
+   "proposed_day": 900,
+   "tests": [],
+   "evidence_days": [
+    850,
+    890
+   ],
+   "older_than_system_history": false
+  },
+  {
+   "id": "link_late_wait",
+   "kind": "link",
+   "statement": "Late customer orders (ERP) are orders that had a material wait in production (MES). (12 of 12 cases so far.)",
+   "status": "proposed",
+   "proposed_day": 900,
+   "tests": [],
+   "evidence_days": [
+    850,
+    890
+   ],
+   "older_than_system_history": false
+  },
+  {
+   "id": "link_wait_quarantine",
+   "kind": "link",
+   "statement": "When production waits for a material (MES), a lot of that material is sitting in quarantine or CoA block at that moment (warehouse, lab). (68 of 68 cases so far.)",
+   "status": "proposed",
+   "proposed_day": 900,
+   "tests": [],
+   "evidence_days": [
+    850,
+    890
+   ],
+   "older_than_system_history": false
+  }
+ ],
+ "access_rules": [],
+ "mail_meanings": [
+  {
+   "subject": "Lot NB-LOT-# rejected",
+   "cls": "lot_rejected",
+   "from": "quality.lead",
+   "example": "Incoming inspection failed for HEFE."
+  },
+  {
+   "subject": "Missing CoA for PO-#",
+   "cls": "coa_chase",
+   "from": "purchasing",
+   "example": "Delivery for PO-000603 (lot NB-LOT-000607) arrived without a certificate of analysis. The lot is blocked until we receive it."
+  },
+  {
+   "subject": "Order CO-# is late",
+   "cls": "complaint_late",
+   "from": "einkauf",
+   "example": "We expected KORNBROT on 2028-06-07. Please confirm a delivery date."
+  },
+  {
+   "subject": "RE: Missing CoA for PO-#",
+   "cls": "coa_reply",
+   "from": "sales",
+   "example": "Please find the certificate of analysis attached."
+  }
+ ],
+ "slow_lab_windows": [],
+ "lab": {
+  "cap_normal": 3.0,
+  "cap_slow": null,
+  "pass_rate": 0.964,
+  "quarantine_days_mean": 0.52,
+  "quarantine_days_slow": null
+ },
+ "materials": {
+  "MEHL-550": {
+   "shelf": 60,
+   "po_qty": 3000,
+   "reorder": null,
+   "use": 754.75,
+   "suppliers": [
+    "KORNHAUS",
+    "MUEHLE-NORD"
+   ],
+   "expired_kg": 0,
+   "writeoff_kg": 0
+  },
+  "SAATEN": {
+   "shelf": 60,
+   "po_qty": 800,
+   "reorder": null,
+   "use": 38.5,
+   "suppliers": [
+    "SAATGUT-KG"
+   ],
+   "expired_kg": 0,
+   "writeoff_kg": 0
+  },
+  "HEFE": {
+   "shelf": 60,
+   "po_qty": 100,
+   "reorder": null,
+   "use": 26.9,
+   "suppliers": [
+    "HEFE-AG"
+   ],
+   "expired_kg": 0,
+   "writeoff_kg": 100
+  },
+  "BUTTER": {
+   "shelf": 43,
+   "po_qty": 600,
+   "reorder": null,
+   "use": 69.0,
+   "suppliers": [
+    "MOLKEREI-WEST"
+   ],
+   "expired_kg": 0,
+   "writeoff_kg": 0
+  }
+ },
+ "suppliers": {
+  "KORNHAUS": {
+   "lead": 3,
+   "gr": 5,
+   "blocks": 3,
+   "coa_miss": 0.6,
+   "age_max": 0
+  },
+  "SAATGUT-KG": {
+   "lead": 4,
+   "gr": 2,
+   "blocks": 0,
+   "coa_miss": 0.0,
+   "age_max": 0
+  },
+  "HEFE-AG": {
+   "lead": 2,
+   "gr": 12,
+   "blocks": 0,
+   "coa_miss": 0.0,
+   "age_max": 0
+  },
+  "MOLKEREI-WEST": {
+   "lead": 2,
+   "gr": 5,
+   "blocks": 0,
+   "coa_miss": 0.0,
+   "age_max": 0
+  },
+  "MUEHLE-NORD": {
+   "lead": 2,
+   "gr": 5,
+   "blocks": 0,
+   "coa_miss": 0.0,
+   "age_max": 0
+  }
+ },
+ "products": {
+  "BRIOCHE": {
+   "recipe": {
+    "MEHL-550": 80.0,
+    "HEFE": 4.0,
+    "BUTTER": 30.0
+   },
+   "demand": 1.225,
+   "units_max": 3,
+   "due": 48,
+   "late": 1,
+   "batches": 92,
+   "qc_fail": 2
+  },
+  "BROT": {
+   "recipe": {
+    "MEHL-550": 100.0,
+    "HEFE": 3.0
+   },
+   "demand": 2.175,
+   "units_max": 3,
+   "due": 88,
+   "late": 5,
+   "batches": 159,
+   "qc_fail": 4
+  },
+  "KORNBROT": {
+   "recipe": {
+    "MEHL-550": 90.0,
+    "HEFE": 3.0,
+    "SAATEN": 20.0
+   },
+   "demand": 1.025,
+   "units_max": 3,
+   "due": 42,
+   "late": 6,
+   "batches": 77,
+   "qc_fail": 2
+  }
+ },
+ "coverage_gaps": []
+}

@@ -1,0 +1,61 @@
+{
+ "label": "STAND-IN run: produced against a company we wrote ourselves, not the a4sx World-Sim",
+ "observed_days": 900,
+ "fork_horizon_days": 180,
+ "with_memory": {
+  "pattern_records": 89,
+  "hypotheses_confirmed": 10,
+  "rules_on": [
+   "coa_prechase",
+   "holiday_prebuild",
+   "mail_trigger",
+   "fefo"
+  ],
+  "preflight_ok": true,
+  "map_items_found": "18 of 18",
+  "oracle_mean_delta": {
+   "quarantine_days_mean": -0.77,
+   "on_time_pct": 23.9,
+   "first_pass_qc_pct": 0.03,
+   "scrap_kg": -38.75
+  },
+  "oracle_std_error": {
+   "quarantine_days_mean": 0.04,
+   "on_time_pct": 3.28,
+   "first_pass_qc_pct": 0.11,
+   "scrap_kg": 196.4
+  },
+  "oracle_forks_better": "12 of 12",
+  "oracle_mean_score_delta": 25.64,
+  "oracle_worst_score_delta": 7.61,
+  "twin_predicted_delta": {
+   "quarantine_days_mean": -0.72,
+   "on_time_pct": 10.58,
+   "first_pass_qc_pct": 0.25,
+   "scrap_kg": -386.83
+  }
+ },
+ "without_memory": {
+  "pattern_records": 4,
+  "hypotheses_confirmed": 0,
+  "rules_on": [],
+  "preflight_ok": true,
+  "map_items_found": "5 of 18",
+  "oracle_mean_delta": {
+   "quarantine_days_mean": 0.0,
+   "on_time_pct": 0.0,
+   "first_pass_qc_pct": 0.0,
+   "scrap_kg": 0.0
+  },
+  "oracle_std_error": {
+   "quarantine_days_mean": 0.0,
+   "on_time_pct": 0.0,
+   "first_pass_qc_pct": 0.0,
+   "scrap_kg": 0.0
+  },
+  "oracle_forks_better": "0 of 12",
+  "oracle_mean_score_delta": 0.0,
+  "oracle_worst_score_delta": 0.0,
+  "twin_predicted_delta": null
+ }
+}

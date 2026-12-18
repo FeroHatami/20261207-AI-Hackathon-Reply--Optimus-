@@ -1,0 +1,804 @@
+{
+ "label": "STAND-IN run: produced against a company we wrote ourselves, not the a4sx World-Sim",
+ "generated_day": 900,
+ "memory_on": true,
+ "evidence_days": [
+  0,
+  889
+ ],
+ "pattern_records": 89,
+ "systems": [
+  {
+   "id": "erp",
+   "format": "JSON documents",
+   "access": "Access to erp was granted on day 7 after 1 request(s). It needs: role 'viewer'.",
+   "activities": {
+    "customer_order": 3522,
+    "goods_receipt": 604,
+    "purchase_order": 600,
+    "shipment": 3504,
+    "writeoff_qc_reject": 20
+   }
+  },
+  {
+   "id": "lab",
+   "format": "LIMS log lines",
+   "access": "Access to lab was granted on day 17 after 3 request(s). It needs: role 'viewer', approver 'quality lead', prerequisite training:GMP-101.",
+   "activities": {
+    "coa_block": 67,
+    "coa_received": 67,
+    "result_fail": 20,
+    "result_pass": 578,
+    "sample_received": 598
+   }
+  },
+  {
+   "id": "mail",
+   "format": "mbox mailbox",
+   "access": "Access to mail was granted on day 7 after 1 request(s). It needs: role 'viewer'.",
+   "activities": {
+    "coa_chase": 68,
+    "coa_reply": 67,
+    "complaint_late": 267
+   }
+  },
+  {
+   "id": "mes",
+   "format": "pipe-separated log with its own day counter",
+   "access": "Access to mes was granted on day 10 after 2 request(s). It needs: role 'viewer', approver 'production lead'.",
+   "activities": {
+    "batch_end_fail": 195,
+    "batch_end_pass": 3504,
+    "batch_start": 3504,
+    "wait_material": 689
+   }
+  },
+  {
+   "id": "planning",
+   "format": "CSV (semicolon, ISO weeks)",
+   "access": "Access to planning was granted on day 9 after 2 request(s). It needs: role 'viewer', a cost centre in the justification.",
+   "activities": {
+    "near_reorder_point": 404,
+    "open_on_plan": 575
+   }
+  },
+  {
+   "id": "warehouse",
+   "format": "CSV (semicolon, German dates and decimals; comma for movements)",
+   "access": "Access to warehouse was granted on day 7 after 1 request(s). It needs: role 'viewer'.",
+   "activities": {
+    "block": 68,
+    "issue": 585,
+    "receipt": 604,
+    "reject": 20,
+    "release": 583,
+    "unblock": 67
+   }
+  }
+ ],
+ "flows": [
+  {
+   "from": "mes:batch_end_pass",
+   "to": "mes:batch_start",
+   "n": 3400,
+   "mean_days": 0.0,
+   "cross_system": false
+  },
+  {
+   "from": "mes:batch_start",
+   "to": "erp:shipment",
+   "n": 3236,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "erp:customer_order",
+   "to": "mes:batch_end_pass",
+   "n": 2623,
+   "mean_days": 0.2,
+   "cross_system": true
+  },
+  {
+   "from": "erp:customer_order",
+   "to": "mes:wait_material",
+   "n": 633,
+   "mean_days": 0.4,
+   "cross_system": true
+  },
+  {
+   "from": "erp:purchase_order",
+   "to": "erp:goods_receipt",
+   "n": 604,
+   "mean_days": 2.6,
+   "cross_system": false
+  },
+  {
+   "from": "erp:goods_receipt",
+   "to": "warehouse:receipt",
+   "n": 604,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "warehouse:receipt",
+   "to": "lab:sample_received",
+   "n": 598,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "lab:result_pass",
+   "to": "warehouse:release",
+   "n": 578,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "warehouse:release",
+   "to": "warehouse:issue",
+   "n": 574,
+   "mean_days": 2.7,
+   "cross_system": false
+  },
+  {
+   "from": "lab:sample_received",
+   "to": "lab:result_pass",
+   "n": 513,
+   "mean_days": 0.4,
+   "cross_system": false
+  },
+  {
+   "from": "planning:near_reorder_point",
+   "to": "erp:purchase_order",
+   "n": 487,
+   "mean_days": 2.1,
+   "cross_system": true
+  },
+  {
+   "from": "mes:wait_material",
+   "to": "planning:open_on_plan",
+   "n": 375,
+   "mean_days": 2.0,
+   "cross_system": true
+  },
+  {
+   "from": "planning:open_on_plan",
+   "to": "mes:batch_end_pass",
+   "n": 349,
+   "mean_days": 2.3,
+   "cross_system": true
+  },
+  {
+   "from": "mes:wait_material",
+   "to": "mes:batch_end_pass",
+   "n": 258,
+   "mean_days": 1.9,
+   "cross_system": false
+  },
+  {
+   "from": "erp:customer_order",
+   "to": "planning:open_on_plan",
+   "n": 183,
+   "mean_days": 1.3,
+   "cross_system": true
+  },
+  {
+   "from": "mail:complaint_late",
+   "to": "mes:batch_end_pass",
+   "n": 170,
+   "mean_days": 2.3,
+   "cross_system": true
+  },
+  {
+   "from": "planning:open_on_plan",
+   "to": "mail:complaint_late",
+   "n": 157,
+   "mean_days": 2.0,
+   "cross_system": true
+  },
+  {
+   "from": "mes:batch_end_fail",
+   "to": "mes:batch_start",
+   "n": 104,
+   "mean_days": 0.0,
+   "cross_system": false
+  },
+  {
+   "from": "mes:batch_start",
+   "to": "mes:batch_end_fail",
+   "n": 89,
+   "mean_days": 0.2,
+   "cross_system": false
+  },
+  {
+   "from": "mes:batch_end_fail",
+   "to": "erp:shipment",
+   "n": 84,
+   "mean_days": 0.1,
+   "cross_system": true
+  },
+  {
+   "from": "erp:customer_order",
+   "to": "mes:batch_end_fail",
+   "n": 83,
+   "mean_days": 0.1,
+   "cross_system": true
+  },
+  {
+   "from": "mail:complaint_late",
+   "to": "erp:shipment",
+   "n": 77,
+   "mean_days": 0.2,
+   "cross_system": true
+  },
+  {
+   "from": "warehouse:block",
+   "to": "mail:coa_chase",
+   "n": 68,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "mail:coa_chase",
+   "to": "lab:coa_received",
+   "n": 67,
+   "mean_days": 6.1,
+   "cross_system": true
+  },
+  {
+   "from": "lab:coa_received",
+   "to": "warehouse:unblock",
+   "n": 67,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "mes:batch_start",
+   "to": "mail:complaint_late",
+   "n": 67,
+   "mean_days": 0.4,
+   "cross_system": true
+  },
+  {
+   "from": "lab:sample_received",
+   "to": "lab:coa_block",
+   "n": 67,
+   "mean_days": 0.0,
+   "cross_system": false
+  },
+  {
+   "from": "lab:coa_block",
+   "to": "warehouse:block",
+   "n": 67,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "warehouse:unblock",
+   "to": "lab:result_pass",
+   "n": 61,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "warehouse:issue",
+   "to": "mail:coa_reply",
+   "n": 54,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "planning:open_on_plan",
+   "to": "mes:wait_material",
+   "n": 52,
+   "mean_days": 1.5,
+   "cross_system": true
+  },
+  {
+   "from": "mes:wait_material",
+   "to": "mail:complaint_late",
+   "n": 34,
+   "mean_days": 2.2,
+   "cross_system": true
+  },
+  {
+   "from": "lab:result_fail",
+   "to": "warehouse:reject",
+   "n": 20,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "lab:sample_received",
+   "to": "lab:result_fail",
+   "n": 18,
+   "mean_days": 0.8,
+   "cross_system": false
+  },
+  {
+   "from": "warehouse:reject",
+   "to": "erp:writeoff_qc_reject",
+   "n": 18,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "warehouse:release",
+   "to": "mail:coa_reply",
+   "n": 7,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "mail:coa_reply",
+   "to": "warehouse:issue",
+   "n": 7,
+   "mean_days": 2.1,
+   "cross_system": true
+  },
+  {
+   "from": "warehouse:unblock",
+   "to": "mail:coa_reply",
+   "n": 4,
+   "mean_days": 0.0,
+   "cross_system": true
+  },
+  {
+   "from": "mail:coa_reply",
+   "to": "lab:result_pass",
+   "n": 4,
+   "mean_days": 3.5,
+   "cross_system": true
+  }
+ ],
+ "claims": [
+  {
+   "id": "link_complaint_late",
+   "kind": "link",
+   "statement": "Customer complaint mails refer to orders that shipped after their due date (mail, ERP). (267 of 267 cases so far.)",
+   "status": "confirmed",
+   "proposed_day": 37,
+   "tests": [
+    {
+     "day": 187,
+     "expected": "at least 60% of new cases",
+     "observed": "10 of 10 (100%)",
+     "ok": true
+    }
+   ],
+   "evidence_days": [
+    0,
+    187
+   ],
+   "older_than_system_history": true
+  },
+  {
+   "id": "link_late_wait",
+   "kind": "link",
+   "statement": "Late customer orders (ERP) are orders that had a material wait in production (MES). (351 of 409 cases so far.)",
+   "status": "confirmed",
+   "proposed_day": 37,
+   "tests": [
+    {
+     "day": 187,
+     "expected": "at least 51% of new cases",
+     "observed": "15 of 16 (94%)",
+     "ok": true
+    }
+   ],
+   "evidence_days": [
+    0,
+    187
+   ],
+   "older_than_system_history": true
+  },
+  {
+   "id": "link_wait_quarantine",
+   "kind": "link",
+   "statement": "When production waits for a material (MES), a lot of that material is sitting in quarantine or CoA block at that moment (warehouse, lab). (1807 of 1874 cases so far.)",
+   "status": "confirmed",
+   "proposed_day": 27,
+   "tests": [
+    {
+     "day": 37,
+     "expected": "at least 60% of new cases",
+     "observed": "36 of 36 (100%)",
+     "ok": true
+    }
+   ],
+   "evidence_days": [
+    0,
+    37
+   ],
+   "older_than_system_history": true
+  },
+  {
+   "id": "qc_near_expiry",
+   "kind": "qc_near_expiry",
+   "statement": "Batches that use a lot within 3 days of its best-before date fail QC far more often (3 of 15 so far) than other batches (188 of 6680).",
+   "status": "confirmed",
+   "proposed_day": 387,
+   "tests": [
+    {
+     "day": 577,
+     "expected": "near-expiry failure rate at least twice the normal rate",
+     "observed": "33% against 2%",
+     "ok": true
+    }
+   ],
+   "evidence_days": [
+    0,
+    577
+   ],
+   "older_than_system_history": true
+  },
+  {
+   "id": "supplier_coa_KORNHAUS",
+   "kind": "supplier_coa",
+   "statement": "Deliveries from KORNHAUS arrive without a certificate of analysis far more often (31 of 105 so far) than those of other suppliers (36 of 499); each case blocks the lot for days.",
+   "status": "confirmed",
+   "proposed_day": 77,
+   "tests": [
+    {
+     "day": 117,
+     "expected": "block rate stays above 0.12 and above other suppliers",
+     "observed": "2 of 6 new deliveries blocked (0.33); others 0.05",
+     "ok": true
+    }
+   ],
+   "evidence_days": [
+    0,
+    117
+   ],
+   "older_than_system_history": true
+  },
+  {
+   "id": "mail_lab_staffing",
+   "kind": "mail_meaning",
+   "statement": "A mail from HR with subject 'Lab staffing reduced' announces, about five days ahead, the exact period in which the lab slows down.",
+   "status": "confirmed",
+   "proposed_day": 247,
+   "tests": [
+    {
+     "day": 387,
+     "expected": "slow lab during day 353-370",
+     "observed": "slow",
+     "ok": true
+    },
+    {
+     "day": 607,
+     "expected": "slow lab during day 560-590",
+     "observed": "slow",
+     "ok": true
+    },
+    {
+     "day": 757,
+     "expected": "slow lab during day 718-735",
+     "observed": "slow",
+     "ok": true
+    }
+   ],
+   "evidence_days": [
+    190,
+    757
+   ],
+   "older_than_system_history": true
+  },
+  {
+   "id": "notice_season_195",
+   "kind": "notice_season",
+   "statement": "The HR notice about reduced lab staffing returns at the same time each year (first announced period: day 195-225).",
+   "status": "confirmed",
+   "proposed_day": 207,
+   "tests": [
+    {
+     "day": 567,
+     "expected": "HR notice for a period starting near day 560",
+     "observed": "notice for day 560-590",
+     "ok": true
+    }
+   ],
+   "evidence_days": [
+    190,
+    567
+   ],
+   "older_than_system_history": true
+  },
+  {
+   "id": "lab_season_200",
+   "kind": "lab_season",
+   "statement": "The lab works far below its normal rate for a few weeks at the same time each year (first seen day 200-229); the backlog delays every release.",
+   "status": "confirmed",
+   "proposed_day": 247,
+   "tests": [
+    {
+     "day": 607,
+     "expected": "slow lab between day 565 and 594",
+     "observed": "slow lab day 560-589",
+     "ok": true
+    }
+   ],
+   "evidence_days": [
+    200,
+    607
+   ],
+   "older_than_system_history": true
+  },
+  {
+   "id": "notice_season_353",
+   "kind": "notice_season",
+   "statement": "The HR notice about reduced lab staffing returns at the same time each year (first announced period: day 353-370).",
+   "status": "confirmed",
+   "proposed_day": 357,
+   "tests": [
+    {
+     "day": 727,
+     "expected": "HR notice for a period starting near day 718",
+     "observed": "notice for day 718-735",
+     "ok": true
+    }
+   ],
+   "evidence_days": [
+    348,
+    727
+   ],
+   "older_than_system_history": true
+  },
+  {
+   "id": "lab_season_360",
+   "kind": "lab_season",
+   "statement": "The lab works far below its normal rate for a few weeks at the same time each year (first seen day 360-369); the backlog delays every release.",
+   "status": "confirmed",
+   "proposed_day": 387,
+   "tests": [
+    {
+     "day": 757,
+     "expected": "slow lab between day 725 and 734",
+     "observed": "slow lab day 720-739",
+     "ok": true
+    }
+   ],
+   "evidence_days": [
+    360,
+    757
+   ],
+   "older_than_system_history": true
+  }
+ ],
+ "access_rules": [
+  {
+   "system": "all",
+   "day": 2,
+   "rule": "New employees receive read-only access. Request role 'viewer'.",
+   "fix": "ask for role 'viewer'"
+  },
+  {
+   "system": "all",
+   "day": 4,
+   "rule": "Access is granted per system. Known systems: erp, mes, warehouse, planning, mail, lab. File one request per system.",
+   "fix": "file one request per system"
+  },
+  {
+   "system": "mes",
+   "day": 7,
+   "rule": "MES access requires approval from the production lead. Resubmit naming the approver.",
+   "fix": "name the production lead as approver"
+  },
+  {
+   "system": "planning",
+   "day": 7,
+   "rule": "Planning data is restricted. Resubmit with a cost centre in the justification (operations is cost centre CC-4100).",
+   "fix": "state cost centre CC-4100"
+  },
+  {
+   "system": "lab",
+   "day": 7,
+   "rule": "QC data needs approval from the quality lead. Resubmit naming the approver.",
+   "fix": "name the quality lead as approver"
+  },
+  {
+   "system": "lab",
+   "day": 9,
+   "rule": "QC data requires completed GMP onboarding. Request training 'GMP-101' first (system 'training').",
+   "fix": "first obtain GMP-101 via 'training'"
+  }
+ ],
+ "mail_meanings": [
+  {
+   "subject": "Lab staffing reduced",
+   "cls": "lab_staffing",
+   "from": "hr",
+   "example": "From 2027-12-20 to 2028-01-06 the QC lab runs with reduced staffing (holidays). Expect longer turnaround for incoming goods release."
+  },
+  {
+   "subject": "Lot NB-LOT-# rejected",
+   "cls": "lot_rejected",
+   "from": "quality.lead",
+   "example": "Incoming inspection failed for HEFE."
+  },
+  {
+   "subject": "Missing CoA for PO-#",
+   "cls": "coa_chase",
+   "from": "purchasing",
+   "example": "Delivery for PO-000603 (lot NB-LOT-000607) arrived without a certificate of analysis. The lot is blocked until we receive it."
+  },
+  {
+   "subject": "Order CO-# is late",
+   "cls": "complaint_late",
+   "from": "einkauf",
+   "example": "We expected KORNBROT on 2028-06-07. Please confirm a delivery date."
+  },
+  {
+   "subject": "RE: Missing CoA for PO-#",
+   "cls": "coa_reply",
+   "from": "sales",
+   "example": "Please find the certificate of analysis attached."
+  }
+ ],
+ "slow_lab_windows": [
+  {
+   "doy_from": 196,
+   "doy_to": 226,
+   "source": "dates in the HR staffing mail, checked against the slow lab slices",
+   "hypothesis": "lab_season_200",
+   "seen": [
+    [
+     200,
+     229
+    ],
+    [
+     560,
+     589
+    ]
+   ]
+  },
+  {
+   "doy_from": 354,
+   "doy_to": 371,
+   "source": "dates in the HR staffing mail, checked against the slow lab slices",
+   "hypothesis": "lab_season_360",
+   "seen": [
+    [
+     360,
+     369
+    ],
+    [
+     720,
+     739
+    ]
+   ]
+  }
+ ],
+ "lab": {
+  "cap_normal": 3.0,
+  "cap_slow": 0.5,
+  "pass_rate": 0.967,
+  "quarantine_days_mean": 1.04,
+  "quarantine_days_slow": 3.7
+ },
+ "materials": {
+  "MEHL-550": {
+   "shelf": 120,
+   "po_qty": 3000,
+   "reorder": 4500.0,
+   "use": 745.24,
+   "suppliers": [
+    "KORNHAUS",
+    "MUEHLE-NORD"
+   ],
+   "expired_kg": 0,
+   "writeoff_kg": 15000
+  },
+  "HEFE": {
+   "shelf": 21,
+   "po_qty": 100,
+   "reorder": 160.0,
+   "use": 26.11,
+   "suppliers": [
+    "HEFE-AG"
+   ],
+   "expired_kg": 0,
+   "writeoff_kg": 1100
+  },
+  "SAATEN": {
+   "shelf": 180,
+   "po_qty": 800,
+   "reorder": 300.0,
+   "use": 39.82,
+   "suppliers": [
+    "SAATGUT-KG"
+   ],
+   "expired_kg": 0,
+   "writeoff_kg": 3200
+  },
+  "BUTTER": {
+   "shelf": 45,
+   "po_qty": 600,
+   "reorder": 420.0,
+   "use": 59.19,
+   "suppliers": [
+    "MOLKEREI-WEST"
+   ],
+   "expired_kg": 0,
+   "writeoff_kg": 0
+  }
+ },
+ "suppliers": {
+  "MUEHLE-NORD": {
+   "lead": 2,
+   "gr": 120,
+   "blocks": 8,
+   "coa_miss": 0.067,
+   "age_max": 10
+  },
+  "HEFE-AG": {
+   "lead": 2,
+   "gr": 243,
+   "blocks": 14,
+   "coa_miss": 0.058,
+   "age_max": 6
+  },
+  "SAATGUT-KG": {
+   "lead": 4,
+   "gr": 48,
+   "blocks": 2,
+   "coa_miss": 0.042,
+   "age_max": 15
+  },
+  "MOLKEREI-WEST": {
+   "lead": 2,
+   "gr": 88,
+   "blocks": 12,
+   "coa_miss": 0.136,
+   "age_max": 8
+  },
+  "KORNHAUS": {
+   "lead": 3,
+   "gr": 105,
+   "blocks": 31,
+   "coa_miss": 0.295,
+   "age_max": 20
+  }
+ },
+ "products": {
+  "BROT": {
+   "recipe": {
+    "MEHL-550": 100.0,
+    "HEFE": 3.0
+   },
+   "demand": 1.975,
+   "units_max": 3,
+   "due": 1752,
+   "late": 192,
+   "batches": 3633,
+   "qc_fail": 118
+  },
+  "KORNBROT": {
+   "recipe": {
+    "MEHL-550": 90.0,
+    "HEFE": 3.0,
+    "SAATEN": 20.0
+   },
+   "demand": 0.996,
+   "units_max": 3,
+   "due": 882,
+   "late": 108,
+   "batches": 1772,
+   "qc_fail": 45
+  },
+  "BRIOCHE": {
+   "recipe": {
+    "MEHL-550": 80.0,
+    "HEFE": 4.0,
+    "BUTTER": 30.0
+   },
+   "demand": 0.987,
+   "units_max": 3,
+   "due": 873,
+   "late": 109,
+   "batches": 1756,
+   "qc_fail": 42
+  }
+ },
+ "coverage_gaps": []
+}

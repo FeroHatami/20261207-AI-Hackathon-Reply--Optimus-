@@ -1,0 +1,205 @@
+{
+ "label": "STAND-IN run: produced against a company we wrote ourselves, not the a4sx World-Sim",
+ "day": 900,
+ "memory_backend": "local-sqlite (stand-in for Semvec)",
+ "resumed_from": null,
+ "systems_readable": [
+  "erp",
+  "lab",
+  "mail",
+  "mes",
+  "planning",
+  "warehouse"
+ ],
+ "archive": {
+  "events": 67715,
+  "raw_snapshots": 330,
+  "raw_bytes_compressed": 713717,
+  "event_days": [
+   0,
+   900
+  ]
+ },
+ "memory_records": {
+  "access_grant": 7,
+  "access_rule": 6,
+  "bucket": 89,
+  "hypothesis": 10,
+  "system": 6
+ },
+ "claims": {
+  "link_complaint_late": "confirmed",
+  "link_late_wait": "confirmed",
+  "link_wait_quarantine": "confirmed",
+  "qc_near_expiry": "confirmed",
+  "supplier_coa_KORNHAUS": "confirmed",
+  "mail_lab_staffing": "confirmed",
+  "notice_season_195": "confirmed",
+  "lab_season_200": "confirmed",
+  "notice_season_353": "confirmed",
+  "lab_season_360": "confirmed"
+ },
+ "rules_on": [
+  "coa_prechase",
+  "holiday_prebuild",
+  "mail_trigger",
+  "fefo"
+ ],
+ "twin_predicted_delta": {
+  "quarantine_days_mean": -0.72,
+  "on_time_pct": 10.58,
+  "first_pass_qc_pct": 0.25,
+  "scrap_kg": -386.83
+ },
+ "preflight_ok": true,
+ "coverage_gaps": [],
+ "history": [
+  {
+   "day": 90,
+   "rules_on": [],
+   "twin_predicted_delta": {
+    "quarantine_days_mean": 0.0,
+    "on_time_pct": 0.0,
+    "first_pass_qc_pct": 0.0,
+    "scrap_kg": 0.0
+   },
+   "preflight_ok": true,
+   "confirmed": 1
+  },
+  {
+   "day": 180,
+   "rules_on": [
+    "coa_prechase"
+   ],
+   "twin_predicted_delta": {
+    "quarantine_days_mean": -0.34,
+    "on_time_pct": 5.34,
+    "first_pass_qc_pct": -0.1,
+    "scrap_kg": 202.5
+   },
+   "preflight_ok": true,
+   "confirmed": 2
+  },
+  {
+   "day": 270,
+   "rules_on": [
+    "coa_prechase"
+   ],
+   "twin_predicted_delta": {
+    "quarantine_days_mean": -0.19,
+    "on_time_pct": 4.04,
+    "first_pass_qc_pct": -0.15,
+    "scrap_kg": 256.33
+   },
+   "preflight_ok": true,
+   "confirmed": 4
+  },
+  {
+   "day": 360,
+   "rules_on": [
+    "coa_prechase"
+   ],
+   "twin_predicted_delta": {
+    "quarantine_days_mean": 0.02,
+    "on_time_pct": 1.08,
+    "first_pass_qc_pct": 0.06,
+    "scrap_kg": -105.66
+   },
+   "preflight_ok": true,
+   "confirmed": 4
+  },
+  {
+   "day": 450,
+   "rules_on": [
+    "coa_prechase",
+    "mail_trigger"
+   ],
+   "twin_predicted_delta": {
+    "quarantine_days_mean": -0.24,
+    "on_time_pct": 1.35,
+    "first_pass_qc_pct": 0.08,
+    "scrap_kg": -121.33
+   },
+   "preflight_ok": true,
+   "confirmed": 5
+  },
+  {
+   "day": 540,
+   "rules_on": [
+    "coa_prechase",
+    "mail_trigger"
+   ],
+   "twin_predicted_delta": {
+    "quarantine_days_mean": -0.18,
+    "on_time_pct": 2.33,
+    "first_pass_qc_pct": 0.1,
+    "scrap_kg": -187.5
+   },
+   "preflight_ok": true,
+   "confirmed": 5
+  },
+  {
+   "day": 630,
+   "rules_on": [
+    "coa_prechase",
+    "mail_trigger"
+   ],
+   "twin_predicted_delta": {
+    "quarantine_days_mean": -0.38,
+    "on_time_pct": 2.4,
+    "first_pass_qc_pct": 0.11,
+    "scrap_kg": -169.17
+   },
+   "preflight_ok": true,
+   "confirmed": 8
+  },
+  {
+   "day": 720,
+   "rules_on": [
+    "coa_prechase",
+    "mail_trigger"
+   ],
+   "twin_predicted_delta": {
+    "quarantine_days_mean": -0.18,
+    "on_time_pct": 1.67,
+    "first_pass_qc_pct": -0.1,
+    "scrap_kg": 146.5
+   },
+   "preflight_ok": true,
+   "confirmed": 8
+  },
+  {
+   "day": 810,
+   "rules_on": [
+    "coa_prechase",
+    "holiday_prebuild",
+    "mail_trigger"
+   ],
+   "twin_predicted_delta": {
+    "quarantine_days_mean": -0.64,
+    "on_time_pct": 9.64,
+    "first_pass_qc_pct": 0.26,
+    "scrap_kg": -445.83
+   },
+   "preflight_ok": true,
+   "confirmed": 10
+  },
+  {
+   "day": 900,
+   "rules_on": [
+    "coa_prechase",
+    "holiday_prebuild",
+    "mail_trigger",
+    "fefo"
+   ],
+   "twin_predicted_delta": {
+    "quarantine_days_mean": -0.72,
+    "on_time_pct": 10.58,
+    "first_pass_qc_pct": 0.25,
+    "scrap_kg": -386.83
+   },
+   "preflight_ok": true,
+   "confirmed": 10
+  }
+ ]
+}

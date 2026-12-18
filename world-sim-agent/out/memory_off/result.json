@@ -1,0 +1,1200 @@
+{
+ "label": "STAND-IN run: produced against a company we wrote ourselves, not the a4sx World-Sim",
+ "memory_on": false,
+ "memory_backend": "local-sqlite (stand-in for Semvec)",
+ "observed_days": 900,
+ "seconds": 15.8,
+ "archive": {
+  "events": 4634,
+  "raw_snapshots": 11,
+  "raw_bytes_compressed": 26402,
+  "event_days": [
+   841,
+   900
+  ]
+ },
+ "memory_records": {
+  "bucket": 4,
+  "hypothesis": 3,
+  "system": 6
+ },
+ "access_log": [
+  [
+   0,
+   "all",
+   "REQUEST",
+   "role=admin approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   2,
+   "all",
+   "REJECTED",
+   "New employees receive read-only access. Request role 'viewer'."
+  ],
+  [
+   2,
+   "all",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   4,
+   "all",
+   "REJECTED",
+   "Access is granted per system. Known systems: erp, mes, warehouse, planning, mail, lab. File one request per system."
+  ],
+  [
+   5,
+   "erp",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   5,
+   "mes",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   5,
+   "warehouse",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   5,
+   "planning",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   5,
+   "mail",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   5,
+   "lab",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   7,
+   "erp",
+   "GRANTED",
+   "Read access to erp granted."
+  ],
+  [
+   7,
+   "mes",
+   "REJECTED",
+   "MES access requires approval from the production lead. Resubmit naming the approver."
+  ],
+  [
+   7,
+   "mes",
+   "REQUEST",
+   "role=viewer approver=production lead just=New employee. I need read access to learn the operation."
+  ],
+  [
+   7,
+   "warehouse",
+   "GRANTED",
+   "Read access to warehouse granted."
+  ],
+  [
+   7,
+   "planning",
+   "REJECTED",
+   "Planning data is restricted. Resubmit with a cost centre in the justification (operations is cost centre CC-4100)."
+  ],
+  [
+   7,
+   "planning",
+   "REQUEST",
+   "role=viewer approver=None just=New employee. I need read access to learn the operation. Cost centre CC-4100."
+  ],
+  [
+   7,
+   "mail",
+   "GRANTED",
+   "Read access to mail granted."
+  ],
+  [
+   7,
+   "lab",
+   "REJECTED",
+   "QC data needs approval from the quality lead. Resubmit naming the approver."
+  ],
+  [
+   7,
+   "lab",
+   "REQUEST",
+   "role=viewer approver=quality lead just=New employee. I need read access to learn the operation."
+  ],
+  [
+   9,
+   "planning",
+   "GRANTED",
+   "Read access to planning granted."
+  ],
+  [
+   9,
+   "lab",
+   "REJECTED",
+   "QC data requires completed GMP onboarding. Request training 'GMP-101' first (system 'training')."
+  ],
+  [
+   10,
+   "mes",
+   "GRANTED",
+   "Read access to mes granted after approval."
+  ],
+  [
+   10,
+   "training:GMP-101",
+   "REQUEST",
+   "role=GMP-101 approver=None just=New employee. I need read access to learn the operation."
+  ],
+  [
+   12,
+   "training:GMP-101",
+   "GRANTED",
+   "Training GMP-101 completed."
+  ],
+  [
+   13,
+   "lab",
+   "REQUEST",
+   "role=viewer approver=quality lead just=New employee. I need read access to learn the operation."
+  ],
+  [
+   17,
+   "lab",
+   "GRANTED",
+   "Read access to lab granted after approval."
+  ]
+ ],
+ "hypotheses": [
+  {
+   "id": "link_complaint_late",
+   "kind": "link",
+   "status": "proposed",
+   "proposed_day": 900,
+   "evidence": [
+    850,
+    890
+   ],
+   "snap": [
+    5,
+    5
+   ],
+   "ratio": 1.0,
+   "tests": [],
+   "statement": "Customer complaint mails refer to orders that shipped after their due date (mail, ERP). (5 of 5 cases so far.)"
+  },
+  {
+   "id": "link_late_wait",
+   "kind": "link",
+   "status": "proposed",
+   "proposed_day": 900,
+   "evidence": [
+    850,
+    890
+   ],
+   "snap": [
+    12.0,
+    12.0
+   ],
+   "ratio": 1.0,
+   "tests": [],
+   "statement": "Late customer orders (ERP) are orders that had a material wait in production (MES). (12 of 12 cases so far.)"
+  },
+  {
+   "id": "link_wait_quarantine",
+   "kind": "link",
+   "status": "proposed",
+   "proposed_day": 900,
+   "evidence": [
+    850,
+    890
+   ],
+   "snap": [
+    68,
+    68
+   ],
+   "ratio": 1.0,
+   "tests": [],
+   "statement": "When production waits for a material (MES), a lot of that material is sitting in quarantine or CoA block at that moment (warehouse, lab). (68 of 68 cases so far.)"
+  }
+ ],
+ "knowledge": {
+  "generated_day": 900,
+  "memory_on": false,
+  "evidence_days": [
+   850,
+   889
+  ],
+  "n_buckets": 4,
+  "materials": {
+   "MEHL-550": {
+    "shelf": 60,
+    "po_qty": 3000,
+    "reorder": null,
+    "use": 754.75,
+    "suppliers": [
+     "KORNHAUS",
+     "MUEHLE-NORD"
+    ],
+    "expired_kg": 0,
+    "writeoff_kg": 0
+   },
+   "SAATEN": {
+    "shelf": 60,
+    "po_qty": 800,
+    "reorder": null,
+    "use": 38.5,
+    "suppliers": [
+     "SAATGUT-KG"
+    ],
+    "expired_kg": 0,
+    "writeoff_kg": 0
+   },
+   "HEFE": {
+    "shelf": 60,
+    "po_qty": 100,
+    "reorder": null,
+    "use": 26.9,
+    "suppliers": [
+     "HEFE-AG"
+    ],
+    "expired_kg": 0,
+    "writeoff_kg": 100
+   },
+   "BUTTER": {
+    "shelf": 43,
+    "po_qty": 600,
+    "reorder": null,
+    "use": 69.0,
+    "suppliers": [
+     "MOLKEREI-WEST"
+    ],
+    "expired_kg": 0,
+    "writeoff_kg": 0
+   }
+  },
+  "suppliers": {
+   "KORNHAUS": {
+    "lead": 3,
+    "gr": 5,
+    "blocks": 3,
+    "coa_miss": 0.6,
+    "age_max": 0
+   },
+   "SAATGUT-KG": {
+    "lead": 4,
+    "gr": 2,
+    "blocks": 0,
+    "coa_miss": 0.0,
+    "age_max": 0
+   },
+   "HEFE-AG": {
+    "lead": 2,
+    "gr": 12,
+    "blocks": 0,
+    "coa_miss": 0.0,
+    "age_max": 0
+   },
+   "MOLKEREI-WEST": {
+    "lead": 2,
+    "gr": 5,
+    "blocks": 0,
+    "coa_miss": 0.0,
+    "age_max": 0
+   },
+   "MUEHLE-NORD": {
+    "lead": 2,
+    "gr": 5,
+    "blocks": 0,
+    "coa_miss": 0.0,
+    "age_max": 0
+   }
+  },
+  "products": {
+   "BRIOCHE": {
+    "recipe": {
+     "MEHL-550": 80.0,
+     "HEFE": 4.0,
+     "BUTTER": 30.0
+    },
+    "demand": 1.225,
+    "units_max": 3,
+    "due": 48,
+    "late": 1,
+    "batches": 92,
+    "qc_fail": 2
+   },
+   "BROT": {
+    "recipe": {
+     "MEHL-550": 100.0,
+     "HEFE": 3.0
+    },
+    "demand": 2.175,
+    "units_max": 3,
+    "due": 88,
+    "late": 5,
+    "batches": 159,
+    "qc_fail": 4
+   },
+   "KORNBROT": {
+    "recipe": {
+     "MEHL-550": 90.0,
+     "HEFE": 3.0,
+     "SAATEN": 20.0
+    },
+    "demand": 1.025,
+    "units_max": 3,
+    "due": 42,
+    "late": 6,
+    "batches": 77,
+    "qc_fail": 2
+   }
+  },
+  "lab": {
+   "cap_normal": 3.0,
+   "cap_slow": null,
+   "pass_rate": 0.964,
+   "quarantine_days_mean": 0.52,
+   "quarantine_days_slow": null,
+   "windows": []
+  },
+  "block_days": [
+   7,
+   7
+  ],
+  "due_days": [
+   2,
+   5
+  ],
+  "line_cap": 12,
+  "qc": {
+   "near_n": 0,
+   "near_fail": 0,
+   "far_n": 0,
+   "far_fail": 0,
+   "fail_base": 0.03,
+   "fail_near": null
+  },
+  "risky_suppliers": [],
+  "confirmed": [],
+  "rules": {
+   "coa_prechase": false,
+   "lab_priority": false,
+   "holiday_prebuild": false,
+   "mail_trigger": false,
+   "fefo": false
+  },
+  "tun": {
+   "lead_days": 14,
+   "cover_factor": 1.0,
+   "prio_cover_days": 5
+  },
+  "beyond_retention": false
+ },
+ "twin": {
+  "trials": [],
+  "dropped": [],
+  "note": "Pocket oracle: twin with parameters learned from memory. No rule is switched on; nothing to tune."
+ },
+ "preflight": {
+  "ok": true,
+  "checks": [
+   {
+    "check": "module holds only a docstring and run()",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "no import outside run()",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "signature is run(w, params)",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "imports only the standard library",
+    "ok": true,
+    "note": "csv, datetime, io, json, re"
+   },
+   {
+    "check": "no global or nonlocal state",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "survives: w is None",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "survives: w is a bare object",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "survives: every access raises",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "survives: reads return empty text",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "survives: reads return broken JSON",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "survives: reads return None",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "survives: reads return a number",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "one call takes under 0.5 s on a useless world",
+    "ok": true,
+    "note": "0.0 ms"
+   }
+  ]
+ },
+ "oracle_standin": {
+  "label": "STAND-IN ORACLE - not a World-Sim result",
+  "forks": 12,
+  "std_error": {
+   "quarantine_days_mean": 0.0,
+   "on_time_pct": 0.0,
+   "first_pass_qc_pct": 0.0,
+   "scrap_kg": 0.0
+  },
+  "forks_better": 0,
+  "fork_day": 900,
+  "horizon_days": 180,
+  "runs": [
+   {
+    "fork": "same random stream",
+    "baseline": {
+     "quarantine_days_mean": 1.06,
+     "on_time_pct": 75.76,
+     "first_pass_qc_pct": 96.07,
+     "scrap_kg": 6499,
+     "supplier_reject_kg": 3800.0
+    },
+    "automation": {
+     "quarantine_days_mean": 1.06,
+     "on_time_pct": 75.76,
+     "first_pass_qc_pct": 96.07,
+     "scrap_kg": 6499,
+     "supplier_reject_kg": 3800.0
+    },
+    "delta": {
+     "quarantine_days_mean": 0.0,
+     "on_time_pct": 0.0,
+     "first_pass_qc_pct": 0.0,
+     "scrap_kg": 0
+    },
+    "score_delta": 0.0,
+    "actions": 0
+   },
+   {
+    "fork": "reseeded 101",
+    "baseline": {
+     "quarantine_days_mean": 1.3,
+     "on_time_pct": 64.58,
+     "first_pass_qc_pct": 97.21,
+     "scrap_kg": 4559,
+     "supplier_reject_kg": 900.0
+    },
+    "automation": {
+     "quarantine_days_mean": 1.3,
+     "on_time_pct": 64.58,
+     "first_pass_qc_pct": 97.21,
+     "scrap_kg": 4559,
+     "supplier_reject_kg": 900.0
+    },
+    "delta": {
+     "quarantine_days_mean": 0.0,
+     "on_time_pct": 0.0,
+     "first_pass_qc_pct": 0.0,
+     "scrap_kg": 0
+    },
+    "score_delta": 0.0,
+    "actions": 0
+   },
+   {
+    "fork": "reseeded 102",
+    "baseline": {
+     "quarantine_days_mean": 1.33,
+     "on_time_pct": 78.63,
+     "first_pass_qc_pct": 96.82,
+     "scrap_kg": 5230,
+     "supplier_reject_kg": 9800.0
+    },
+    "automation": {
+     "quarantine_days_mean": 1.33,
+     "on_time_pct": 78.63,
+     "first_pass_qc_pct": 96.82,
+     "scrap_kg": 5230,
+     "supplier_reject_kg": 9800.0
+    },
+    "delta": {
+     "quarantine_days_mean": 0.0,
+     "on_time_pct": 0.0,
+     "first_pass_qc_pct": 0.0,
+     "scrap_kg": 0
+    },
+    "score_delta": 0.0,
+    "actions": 0
+   },
+   {
+    "fork": "reseeded 103",
+    "baseline": {
+     "quarantine_days_mean": 1.31,
+     "on_time_pct": 48.3,
+     "first_pass_qc_pct": 96.35,
+     "scrap_kg": 6157,
+     "supplier_reject_kg": 3200.0
+    },
+    "automation": {
+     "quarantine_days_mean": 1.31,
+     "on_time_pct": 48.3,
+     "first_pass_qc_pct": 96.35,
+     "scrap_kg": 6157,
+     "supplier_reject_kg": 3200.0
+    },
+    "delta": {
+     "quarantine_days_mean": 0.0,
+     "on_time_pct": 0.0,
+     "first_pass_qc_pct": 0.0,
+     "scrap_kg": 0
+    },
+    "score_delta": 0.0,
+    "actions": 0
+   },
+   {
+    "fork": "reseeded 104",
+    "baseline": {
+     "quarantine_days_mean": 1.09,
+     "on_time_pct": 74.18,
+     "first_pass_qc_pct": 97.46,
+     "scrap_kg": 4217.0,
+     "supplier_reject_kg": 6300.0
+    },
+    "automation": {
+     "quarantine_days_mean": 1.09,
+     "on_time_pct": 74.18,
+     "first_pass_qc_pct": 97.46,
+     "scrap_kg": 4217.0,
+     "supplier_reject_kg": 6300.0
+    },
+    "delta": {
+     "quarantine_days_mean": 0.0,
+     "on_time_pct": 0.0,
+     "first_pass_qc_pct": 0.0,
+     "scrap_kg": 0.0
+    },
+    "score_delta": 0.0,
+    "actions": 0
+   },
+   {
+    "fork": "reseeded 105",
+    "baseline": {
+     "quarantine_days_mean": 1.31,
+     "on_time_pct": 88.86,
+     "first_pass_qc_pct": 97.08,
+     "scrap_kg": 4542,
+     "supplier_reject_kg": 6100.0
+    },
+    "automation": {
+     "quarantine_days_mean": 1.31,
+     "on_time_pct": 88.86,
+     "first_pass_qc_pct": 97.08,
+     "scrap_kg": 4542,
+     "supplier_reject_kg": 6100.0
+    },
+    "delta": {
+     "quarantine_days_mean": 0.0,
+     "on_time_pct": 0.0,
+     "first_pass_qc_pct": 0.0,
+     "scrap_kg": 0
+    },
+    "score_delta": 0.0,
+    "actions": 0
+   },
+   {
+    "fork": "reseeded 106",
+    "baseline": {
+     "quarantine_days_mean": 1.47,
+     "on_time_pct": 60.06,
+     "first_pass_qc_pct": 97.33,
+     "scrap_kg": 4352,
+     "supplier_reject_kg": 3300.0
+    },
+    "automation": {
+     "quarantine_days_mean": 1.47,
+     "on_time_pct": 60.06,
+     "first_pass_qc_pct": 97.33,
+     "scrap_kg": 4352,
+     "supplier_reject_kg": 3300.0
+    },
+    "delta": {
+     "quarantine_days_mean": 0.0,
+     "on_time_pct": 0.0,
+     "first_pass_qc_pct": 0.0,
+     "scrap_kg": 0
+    },
+    "score_delta": 0.0,
+    "actions": 0
+   },
+   {
+    "fork": "reseeded 107",
+    "baseline": {
+     "quarantine_days_mean": 1.3,
+     "on_time_pct": 67.6,
+     "first_pass_qc_pct": 97.2,
+     "scrap_kg": 4581,
+     "supplier_reject_kg": 6800.0
+    },
+    "automation": {
+     "quarantine_days_mean": 1.3,
+     "on_time_pct": 67.6,
+     "first_pass_qc_pct": 97.2,
+     "scrap_kg": 4581,
+     "supplier_reject_kg": 6800.0
+    },
+    "delta": {
+     "quarantine_days_mean": 0.0,
+     "on_time_pct": 0.0,
+     "first_pass_qc_pct": 0.0,
+     "scrap_kg": 0
+    },
+    "score_delta": 0.0,
+    "actions": 0
+   },
+   {
+    "fork": "reseeded 108",
+    "baseline": {
+     "quarantine_days_mean": 1.36,
+     "on_time_pct": 72.2,
+     "first_pass_qc_pct": 96.92,
+     "scrap_kg": 4982,
+     "supplier_reject_kg": 3400.0
+    },
+    "automation": {
+     "quarantine_days_mean": 1.36,
+     "on_time_pct": 72.2,
+     "first_pass_qc_pct": 96.92,
+     "scrap_kg": 4982,
+     "supplier_reject_kg": 3400.0
+    },
+    "delta": {
+     "quarantine_days_mean": 0.0,
+     "on_time_pct": 0.0,
+     "first_pass_qc_pct": 0.0,
+     "scrap_kg": 0
+    },
+    "score_delta": 0.0,
+    "actions": 0
+   },
+   {
+    "fork": "reseeded 109",
+    "baseline": {
+     "quarantine_days_mean": 1.11,
+     "on_time_pct": 91.82,
+     "first_pass_qc_pct": 96.85,
+     "scrap_kg": 4898,
+     "supplier_reject_kg": 4000.0
+    },
+    "automation": {
+     "quarantine_days_mean": 1.11,
+     "on_time_pct": 91.82,
+     "first_pass_qc_pct": 96.85,
+     "scrap_kg": 4898,
+     "supplier_reject_kg": 4000.0
+    },
+    "delta": {
+     "quarantine_days_mean": 0.0,
+     "on_time_pct": 0.0,
+     "first_pass_qc_pct": 0.0,
+     "scrap_kg": 0
+    },
+    "score_delta": 0.0,
+    "actions": 0
+   },
+   {
+    "fork": "reseeded 110",
+    "baseline": {
+     "quarantine_days_mean": 1.38,
+     "on_time_pct": 81.36,
+     "first_pass_qc_pct": 96.31,
+     "scrap_kg": 6042,
+     "supplier_reject_kg": 6000.0
+    },
+    "automation": {
+     "quarantine_days_mean": 1.38,
+     "on_time_pct": 81.36,
+     "first_pass_qc_pct": 96.31,
+     "scrap_kg": 6042,
+     "supplier_reject_kg": 6000.0
+    },
+    "delta": {
+     "quarantine_days_mean": 0.0,
+     "on_time_pct": 0.0,
+     "first_pass_qc_pct": 0.0,
+     "scrap_kg": 0
+    },
+    "score_delta": 0.0,
+    "actions": 0
+   },
+   {
+    "fork": "reseeded 111",
+    "baseline": {
+     "quarantine_days_mean": 1.29,
+     "on_time_pct": 78.48,
+     "first_pass_qc_pct": 97.03,
+     "scrap_kg": 4818,
+     "supplier_reject_kg": 3200.0
+    },
+    "automation": {
+     "quarantine_days_mean": 1.29,
+     "on_time_pct": 78.48,
+     "first_pass_qc_pct": 97.03,
+     "scrap_kg": 4818,
+     "supplier_reject_kg": 3200.0
+    },
+    "delta": {
+     "quarantine_days_mean": 0.0,
+     "on_time_pct": 0.0,
+     "first_pass_qc_pct": 0.0,
+     "scrap_kg": 0
+    },
+    "score_delta": 0.0,
+    "actions": 0
+   }
+  ],
+  "mean_delta": {
+   "quarantine_days_mean": 0.0,
+   "on_time_pct": 0.0,
+   "first_pass_qc_pct": 0.0,
+   "scrap_kg": 0.0
+  },
+  "mean_score_delta": 0.0,
+  "worst_score_delta": 0.0,
+  "run_errors": 0,
+  "improved": {
+   "quarantine_days_mean": false,
+   "on_time_pct": false,
+   "first_pass_qc_pct": false,
+   "scrap_kg": false
+  },
+  "receipt": {
+   "signed_with": "local stand-in key (no evidential value)",
+   "hmac_sha256": "ce1be05c671d9d01cdaa58b47f3646d24a3cc1c0ebeed055d19b12389a55eae9"
+  }
+ },
+ "map_score_standin": {
+  "label": "STAND-IN map score - not the jury's score",
+  "found": 5,
+  "of": 18,
+  "checks": [
+   {
+    "item": "all six systems appear",
+    "found": true
+   },
+   {
+    "item": "flow: goods receipt -> lab sample -> lab result -> warehouse release",
+    "found": true
+   },
+   {
+    "item": "flow: purchase order -> goods receipt",
+    "found": true
+   },
+   {
+    "item": "flow: CoA block -> supplier chase mail -> CoA received",
+    "found": true
+   },
+   {
+    "item": "flow: customer order -> batch -> shipment",
+    "found": true
+   },
+   {
+    "item": "link: production waits while material sits in quarantine",
+    "found": false
+   },
+   {
+    "item": "link: late orders come from material waits",
+    "found": false
+   },
+   {
+    "item": "link: complaint mails follow late shipments",
+    "found": false
+   },
+   {
+    "item": "pattern: summer lab slowdown (day-of-year 196-226)",
+    "found": false
+   },
+   {
+    "item": "pattern: year-end lab slowdown (day-of-year 354-371)",
+    "found": false
+   },
+   {
+    "item": "pattern: HR mail announces the slowdown",
+    "found": false
+   },
+   {
+    "item": "pattern: KORNHAUS often delivers without CoA",
+    "found": false
+   },
+   {
+    "item": "pattern: near-expiry material causes failed batches",
+    "found": false
+   },
+   {
+    "item": "access: lab needs quality lead approval",
+    "found": false
+   },
+   {
+    "item": "access: lab needs GMP-101 training first",
+    "found": false
+   },
+   {
+    "item": "access: MES needs production lead approval",
+    "found": false
+   },
+   {
+    "item": "access: planning needs a cost centre",
+    "found": false
+   },
+   {
+    "item": "material: yeast (HEFE) shelf life about 21 days",
+    "found": false
+   }
+  ]
+ },
+ "timeline": [
+  {
+   "day": 900,
+   "events": 4634,
+   "memory": {
+    "bucket": 4,
+    "hypothesis": 3
+   },
+   "hyp": {
+    "link_complaint_late": "proposed",
+    "link_late_wait": "proposed",
+    "link_wait_quarantine": "proposed"
+   }
+  }
+ ],
+ "kpi_trace": [
+  [
+   30,
+   {
+    "quarantine_days_mean": 0.94,
+    "on_time_pct": 91.35,
+    "first_pass_qc_pct": 96.83,
+    "scrap_kg": 764,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   60,
+   {
+    "quarantine_days_mean": 0.48,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 94.62,
+    "scrap_kg": 1608,
+    "supplier_reject_kg": 200.0
+   }
+  ],
+  [
+   90,
+   {
+    "quarantine_days_mean": 0.65,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.45,
+    "scrap_kg": 659,
+    "supplier_reject_kg": 3000.0
+   }
+  ],
+  [
+   120,
+   {
+    "quarantine_days_mean": 0.25,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 96.96,
+    "scrap_kg": 845,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   150,
+   {
+    "quarantine_days_mean": 0.32,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.53,
+    "scrap_kg": 618,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   180,
+   {
+    "quarantine_days_mean": 1.24,
+    "on_time_pct": 86.44,
+    "first_pass_qc_pct": 97.53,
+    "scrap_kg": 638,
+    "supplier_reject_kg": 100.0
+   }
+  ],
+  [
+   210,
+   {
+    "quarantine_days_mean": 1.63,
+    "on_time_pct": 93.75,
+    "first_pass_qc_pct": 97.56,
+    "scrap_kg": 618,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   240,
+   {
+    "quarantine_days_mean": 4.5,
+    "on_time_pct": 43.7,
+    "first_pass_qc_pct": 98.02,
+    "scrap_kg": 443,
+    "supplier_reject_kg": 800.0
+   }
+  ],
+  [
+   270,
+   {
+    "quarantine_days_mean": 1.57,
+    "on_time_pct": 29.09,
+    "first_pass_qc_pct": 96.2,
+    "scrap_kg": 1051,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   300,
+   {
+    "quarantine_days_mean": 0.77,
+    "on_time_pct": 93.65,
+    "first_pass_qc_pct": 97.66,
+    "scrap_kg": 731,
+    "supplier_reject_kg": 100.0
+   }
+  ],
+  [
+   330,
+   {
+    "quarantine_days_mean": 0.61,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.37,
+    "scrap_kg": 660,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   360,
+   {
+    "quarantine_days_mean": 0.61,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 95.73,
+    "scrap_kg": 1082,
+    "supplier_reject_kg": 800.0
+   }
+  ],
+  [
+   390,
+   {
+    "quarantine_days_mean": 2.15,
+    "on_time_pct": 98.25,
+    "first_pass_qc_pct": 97.39,
+    "scrap_kg": 628,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   420,
+   {
+    "quarantine_days_mean": 0.75,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.42,
+    "scrap_kg": 526,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   450,
+   {
+    "quarantine_days_mean": 0.35,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.64,
+    "scrap_kg": 648,
+    "supplier_reject_kg": 6000.0
+   }
+  ],
+  [
+   480,
+   {
+    "quarantine_days_mean": 0.64,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 98.7,
+    "scrap_kg": 320,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   510,
+   {
+    "quarantine_days_mean": 0.33,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.02,
+    "scrap_kg": 731,
+    "supplier_reject_kg": 3000.0
+   }
+  ],
+  [
+   540,
+   {
+    "quarantine_days_mean": 0.2,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.97,
+    "scrap_kg": 558,
+    "supplier_reject_kg": 900.0
+   }
+  ],
+  [
+   570,
+   {
+    "quarantine_days_mean": 1.69,
+    "on_time_pct": 99.12,
+    "first_pass_qc_pct": 98.65,
+    "scrap_kg": 331,
+    "supplier_reject_kg": 200.0
+   }
+  ],
+  [
+   600,
+   {
+    "quarantine_days_mean": 4.19,
+    "on_time_pct": 20.49,
+    "first_pass_qc_pct": 98.19,
+    "scrap_kg": 433,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   630,
+   {
+    "quarantine_days_mean": 1.58,
+    "on_time_pct": 32.73,
+    "first_pass_qc_pct": 95.57,
+    "scrap_kg": 1310,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   660,
+   {
+    "quarantine_days_mean": 0.5,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 94.65,
+    "scrap_kg": 1400,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   690,
+   {
+    "quarantine_days_mean": 0.69,
+    "on_time_pct": 98.15,
+    "first_pass_qc_pct": 98.15,
+    "scrap_kg": 433,
+    "supplier_reject_kg": 800.0
+   }
+  ],
+  [
+   720,
+   {
+    "quarantine_days_mean": 0.21,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 97.84,
+    "scrap_kg": 536,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   750,
+   {
+    "quarantine_days_mean": 3.19,
+    "on_time_pct": 77.48,
+    "first_pass_qc_pct": 96.81,
+    "scrap_kg": 650,
+    "supplier_reject_kg": 0
+   }
+  ],
+  [
+   780,
+   {
+    "quarantine_days_mean": 0.78,
+    "on_time_pct": 91.67,
+    "first_pass_qc_pct": 97.45,
+    "scrap_kg": 753,
+    "supplier_reject_kg": 200.0
+   }
+  ],
+  [
+   810,
+   {
+    "quarantine_days_mean": 0.0,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 95.94,
+    "scrap_kg": 1187,
+    "supplier_reject_kg": 3000.0
+   }
+  ],
+  [
+   840,
+   {
+    "quarantine_days_mean": 0.5,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 98.06,
+    "scrap_kg": 557,
+    "supplier_reject_kg": 100.0
+   }
+  ],
+  [
+   870,
+   {
+    "quarantine_days_mean": 0.32,
+    "on_time_pct": 100.0,
+    "first_pass_qc_pct": 96.28,
+    "scrap_kg": 1103,
+    "supplier_reject_kg": 100.0
+   }
+  ]
+ ]
+}
