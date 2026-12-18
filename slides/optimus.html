@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Optimus - Demo</title>
+<style>
+  :root { --bg:#f6f6f4; --fg:#1b1c1e; --muted:#5d6066; --accent:#1f55c4; --card:#ffffff; --line:#d9d9d4; --soft:#e9eefb; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+    transform-origin: center center; overflow: hidden; background: var(--bg); color: var(--fg);
+    font: 400 32px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .slide { position: absolute; inset: 0; padding: 96px 120px; display: none;
+    flex-direction: column; justify-content: center; gap: 56px; }
+  .slide.active { display: flex; animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+  .slide > * { min-width: 0; }
+  .kicker { font-size: 26px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-size: 120px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: 76px; line-height: 1.2; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+  .lead { font-size: 40px; color: var(--muted); max-width: 1300px; }
+  .row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 40px; }
+  .card { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+    padding: 44px; display: flex; flex-direction: column; gap: 18px; overflow-wrap: anywhere; }
+  .card h3 { font-size: 40px; line-height: 1.15; }
+  .card p { font-size: 32px; color: var(--muted); }
+  .badge { width: 72px; height: 72px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; }
+  .who { display: flex; flex-direction: column; gap: 6px; }
+  .who b { font-size: 44px; font-weight: 650; }
+  .who span { font-size: 28px; color: var(--muted); }
+  .rule { width: 120px; height: 8px; background: var(--accent); border-radius: 4px; }
+
+  /* demo slide */
+  .path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr) 40px) minmax(0, 1fr); align-items: stretch; gap: 16px; }
+  .stop { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 32px;
+    display: flex; flex-direction: column; gap: 8px; }
+  .stop em { font-style: normal; font-size: 24px; color: var(--accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .stop b { font-size: 34px; line-height: 1.2; font-weight: 650; }
+  .arr { display: flex; align-items: center; justify-content: center; font-size: 34px; line-height: 1.4; color: var(--muted); }
+
+  /* architecture slide */
+  .lanes { display: flex; flex-direction: column; gap: 22px; }
+  .lane { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: stretch;
+    background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; }
+  .lane > * { min-width: 0; }
+  .lane-h { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+  .lane-h em { font-style: normal; font-size: 24px; color: var(--accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .lane-h b { font-size: 34px; line-height: 1.15; font-weight: 700; }
+  .lane-h span { font-size: 24px; color: var(--muted); }
+  .flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr) 36px) minmax(0, 1fr); gap: 4px; align-items: stretch; }
+  .node { min-width: 0; border: 2px solid var(--line); border-radius: 16px; padding: 14px 14px; background: var(--bg);
+    display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .node b { font-size: 27px; line-height: 1.15; font-weight: 650; }
+  .node span { font-size: 24px; line-height: 1.2; color: var(--muted); }
+  .node.read { border-color: var(--accent); background: var(--soft); }
+  .node.person { border-color: var(--fg); background: var(--fg); }
+  .node.person b { color: #fff; } .node.person span { color: #c9ccd2; }
+  .flow .arr { font-size: 26px; line-height: 1.4; }
+  .legend { display: flex; gap: 48px; align-items: center; font-size: 26px; color: var(--muted); }
+  .legend div { display: flex; align-items: center; gap: 14px; }
+  .legend i { width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--line); background: var(--bg); flex: none; }
+  .legend i.read { border-color: var(--accent); background: var(--soft); }
+  .legend i.person { border-color: var(--fg); background: var(--fg); }
+
+  /* closing slide */
+  .end-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .end-top .who { text-align: right; }
+  .end-v { display: flex; justify-content: center; }
+  .end-v video { width: 1380px; height: 776px; object-fit: contain; border-radius: 20px; background: #000;
+    border: 1px solid var(--line); }
+  .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .points div { min-width: 0; padding-left: 20px; border-left: 6px solid var(--accent); }
+  .points b { font-size: 34px; line-height: 1.3; font-weight: 650; }
+
+  #bar { position: absolute; left: 0; bottom: 0; height: 6px; width: 0; background: var(--accent); transition: width .2s; }
+  #clock { position: absolute; right: 32px; bottom: 24px; font-size: 24px; color: var(--muted);
+    font-variant-numeric: tabular-nums; display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 Title -->
+  <section class="slide">
+    <div class="kicker">Reply AI Hackathon · Robotics challenges</div>
+    <h1>Optimus</h1>
+    <p class="lead">One record per robot cell, from the first enquiry to the hundredth stop.</p>
+    <div class="rule"></div>
+    <div class="who"><b>Fero</b><span>7 December 2026</span></div>
+  </section>
+
+  <!-- 2 The three challenges -->
+  <section class="slide">
+    <div class="kicker">The problem</div>
+    <h2>Three challenges, one robot cell</h2>
+    <div class="row">
+      <div class="card"><div class="badge">1</div><h3>A new part arrives</h3><p>Someone rewrites the robot program by hand, every time.</p></div>
+      <div class="card"><div class="badge">2</div><h3>A customer enquiry</h3><p>The engineer starts from a blank page. It takes days.</p></div>
+      <div class="card"><div class="badge">3</div><h3>A stop at night</h3><p>Nobody who knows the cause is there. Production waits.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 Demo -->
+  <section class="slide">
+    <div class="kicker">Live demo</div>
+    <h1>Let me show you</h1>
+    <div class="path">
+      <div class="stop"><em>Start</em><b>The factory running</b></div>
+      <div class="arr">→</div>
+      <div class="stop"><em>Challenge 1</em><b>Variant to program</b></div>
+      <div class="arr">→</div>
+      <div class="stop"><em>Challenge 2</em><b>Enquiry to concept</b></div>
+      <div class="arr">→</div>
+      <div class="stop"><em>Challenge 3</em><b>Night shift stop</b></div>
+    </div>
+  </section>
+
+  <!-- 4 Architecture -->
+  <section class="slide" style="padding:64px 120px; gap:30px">
+    <div class="kicker">How it works</div>
+    <h2>One agent pipeline per challenge</h2>
+    <div class="lanes">
+      <div class="lane">
+        <div class="lane-h"><em>Challenge 1</em><b>Variant to program</b><span>runs in the demo</span></div>
+        <div class="flow">
+          <div class="node read"><b>Order Reader</b><span>plain words</span></div><div class="arr">→</div>
+          <div class="node"><b>Rule Learner</b><span>old programs</span></div><div class="arr">→</div>
+          <div class="node"><b>Program Writer</b><span>every change explained</span></div><div class="arr">→</div>
+          <div class="node"><b>Checks</b><span>reach, limits</span></div><div class="arr">→</div>
+          <div class="node"><b>3D Preview</b><span>see the path</span></div><div class="arr">→</div>
+          <div class="node person"><b>Technician</b><span>releases</span></div>
+        </div>
+      </div>
+      <div class="lane">
+        <div class="lane-h"><em>Challenge 2</em><b>Enquiry to concept</b><span>runs in the demo</span></div>
+        <div class="flow">
+          <div class="node read"><b>Enquiry Reader</b><span>customer text</span></div><div class="arr">→</div>
+          <div class="node"><b>Use-case Sorter</b><span>which cell type</span></div><div class="arr">→</div>
+          <div class="node"><b>Question Writer</b><span>asks what is missing</span></div><div class="arr">→</div>
+          <div class="node"><b>Cell Calculator</b><span>robot, layout</span></div><div class="arr">→</div>
+          <div class="node"><b>Cost Estimator</b><span>price range</span></div><div class="arr">→</div>
+          <div class="node person"><b>Engineer</b><span>releases</span></div>
+        </div>
+      </div>
+      <div class="lane">
+        <div class="lane-h"><em>Challenge 3</em><b>Stop to restart</b><span>scripted example</span></div>
+        <div class="flow">
+          <div class="node"><b>Machine Watch</b><span>sees the alarm</span></div><div class="arr">→</div>
+          <div class="node read"><b>Fault Reader</b><span>finds the cause</span></div><div class="arr">→</div>
+          <div class="node"><b>Program Writer</b><span>corrects it</span></div><div class="arr">→</div>
+          <div class="node"><b>Safety Check</b><span>night limits</span></div><div class="arr">→</div>
+          <div class="node"><b>Restart Operator</b><span>restarts, measures</span></div><div class="arr">→</div>
+          <div class="node person"><b>Shift lead</b><span>morning report</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <div><i class="read"></i>reads text, a language model may help</div>
+      <div><i></i>computed in code, no model</div>
+      <div><i class="person"></i>a named person decides</div>
+    </div>
+  </section>
+
+  <!-- 5 Conclusion and thank you -->
+  <section class="slide" style="padding:40px 96px 44px; gap:20px">
+    <div class="end-top"><h2>Thank you</h2><div class="who"><b>Fero</b><span>Optimus · questions welcome</span></div></div>
+    <div class="end-v"><video src="media/qa-loop.mp4" muted loop playsinline preload="auto" data-autoplay></video></div>
+    <div class="points">
+      <div><b>One record, three problems</b></div>
+      <div><b>Models read, code decides</b></div>
+      <div><b>People stay in the loop</b></div>
+    </div>
+  </section>
+
+  <div id="bar" data-audit-skip></div>
+  <div id="clock" data-audit-skip>0:00</div>
+</div>
+
+<script>
+const stage = document.getElementById('stage');
+const slides = [...document.querySelectorAll('.slide')];
+const clock = document.getElementById('clock');
+let cur = 0, t0 = null;
+
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+function go(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => {
+    const on = k === cur;
+    s.classList.toggle('active', on);
+    s.querySelectorAll('video').forEach(v => {
+      if (on && v.dataset.autoplay !== undefined) { v.currentTime = 0; v.play().catch(() => {}); }
+      else v.pause();
+    });
+  });
+  document.getElementById('bar').style.width = ((cur + 1) / slides.length * 100) + '%';
+  try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {}
+}
+window.go = go;
+
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); if (t0 === null) t0 = Date.now(); go(cur + 1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) go(cur - 1);
+  else if (e.key === 'f') document.documentElement.requestFullscreen?.();
+  else if (e.key === 'p') { const v = slides[cur].querySelector('video'); if (v) v.paused ? v.play() : v.pause(); }
+  else if (e.key === 't') clock.style.display = clock.style.display === 'block' ? 'none' : 'block';
+});
+setInterval(() => {
+  if (t0 === null) return;
+  const s = Math.floor((Date.now() - t0) / 1000);
+  clock.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}, 500);
+addEventListener('resize', fit);
+fit();
+go((parseInt(location.hash.slice(1)) || 1) - 1);
+
+// Layout audit. Returns [] when every slide is clean.
+window.runAudit = function () {
+  const issues = [], S = stage.getBoundingClientRect(), keep = cur;
+  const name = el => el.tagName.toLowerCase() +
+    (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : '') +
+    ' "' + (el.textContent || '').trim().slice(0, 30) + '"';
+  slides.forEach((slide, i) => {
+    go(i);
+    const els = [slide, ...slide.querySelectorAll('*')].filter(e => !e.closest('[data-audit-skip]') && !(e.ownerSVGElement));
+    for (const el of els) {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      if (r.left < S.left - 1 || r.top < S.top - 1 || r.right > S.right + 1 || r.bottom > S.bottom + 1)
+        issues.push({ slide: i + 1, type: 'off-stage', el: name(el) });
+      if (el.clientWidth && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1))
+        issues.push({ slide: i + 1, type: 'content-overflow', el: name(el) });
+      const kids = [...el.children].filter(k => {
+        const cs = getComputedStyle(k);
+        return cs.position !== 'absolute' && cs.position !== 'fixed' && cs.display !== 'inline' &&
+          !k.closest('[data-audit-skip]') && k.getBoundingClientRect().width;
+      });
+      for (let a = 0; a < kids.length; a++) for (let b = a + 1; b < kids.length; b++) {
+        const A = kids[a].getBoundingClientRect(), B = kids[b].getBoundingClientRect();
+        if (Math.min(A.right, B.right) - Math.max(A.left, B.left) > 1 &&
+            Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top) > 1)
+          issues.push({ slide: i + 1, type: 'overlap', el: name(kids[a]) + ' x ' + name(kids[b]) });
+      }
+    }
+    slide.querySelectorAll('video, img').forEach(m => {
+      const bad = m.tagName === 'IMG' ? (m.complete && !m.naturalWidth) : (!!m.error || m.networkState === 3);
+      if (bad) issues.push({ slide: i + 1, type: 'media-missing', el: m.getAttribute('src') });
+    });
+  });
+  go(keep);
+  return issues;
+};
+if (new URLSearchParams(location.search).has('audit'))
+  addEventListener('load', () => setTimeout(() => console.table(runAudit()), 600));
+</script>
+</body>
+</html>
