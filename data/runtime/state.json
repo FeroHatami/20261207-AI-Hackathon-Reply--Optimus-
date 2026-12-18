@@ -1,0 +1,4394 @@
+{
+ "cells": {
+  "cell-001": {
+   "id": "cell-001",
+   "name": "Palletising cell",
+   "status": "operating",
+   "created_at": "2026-12-07T15:32:02.869Z",
+   "enquiry": [
+    "Hello, we want to automate palletising of cartons at the end of our packaging line. Cartons weigh up to 14 kg, eight arrive per minute, pallets are stacked to 1.6 metres. Can a robot do this, which one, with which gripper, at what cost, and does it pay back?\n"
+   ],
+   "stated": {
+    "mass_kg": {
+     "value": 14,
+     "source": "customer",
+     "quote": "14 kg"
+    },
+    "rate_per_min": {
+     "value": 8,
+     "source": "customer",
+     "quote": "eight arrive per minute"
+    },
+    "stack_height_mm": {
+     "value": 1600,
+     "source": "customer",
+     "quote": "stacked to 1.6 metres"
+    },
+    "product_type": {
+     "value": "carton_closed",
+     "source": "customer",
+     "quote": "cartons"
+    }
+   },
+   "assumptions": [
+    {
+     "key": "dims",
+     "label": "Outer dimensions",
+     "value": "400 x 300 x 250",
+     "unit": "mm",
+     "changes_result": true
+    },
+    {
+     "key": "pallet_type",
+     "label": "Pallet",
+     "value": "EUR",
+     "unit": "",
+     "changes_result": false
+    },
+    {
+     "key": "infeed_height_mm",
+     "label": "Infeed height",
+     "value": 800,
+     "unit": "mm",
+     "changes_result": false
+    }
+   ],
+   "req": {
+    "mass_kg": 14,
+    "rate_per_min": 8,
+    "stack_height_mm": 1600,
+    "product_type": "carton_closed",
+    "L": 400,
+    "W": 300,
+    "H": 250,
+    "pallet_type": "EUR",
+    "infeed_height_mm": 800
+   },
+   "flags": [],
+   "robot": {
+    "id": "kr40pa",
+    "maker": "KUKA",
+    "model": "KR 40 PA",
+    "kind": "palletiser",
+    "payload_kg": 40,
+    "reach_mm": 2091,
+    "mass_kg": 700,
+    "axes": 4,
+    "shoulder_h_mm": 650,
+    "r_min_mm": 550,
+    "v_mps": 5,
+    "a_mps2": 20,
+    "price_eur": [
+     48000,
+     60000
+    ]
+   },
+   "gripper": {
+    "id": "fxcb300",
+    "model": "Schmalz FXCB area gripper 297x123 (cobot set)",
+    "type": "vacuum",
+    "for": [
+     "cobot",
+     "palletiser"
+    ],
+    "mass_kg": 2.2,
+    "max_payload_kg": 18,
+    "height_mm": 158,
+    "footprint_mm": [
+     297,
+     123
+    ],
+    "fill": 0.35,
+    "vacuum_kpa": 35,
+    "compress_mm": 5,
+    "t_grip_s": 0.3,
+    "t_release_s": 0.25,
+    "suits": [
+     "carton_closed"
+    ],
+    "price_eur": [
+     3500,
+     5000
+    ]
+   },
+   "n": 1,
+   "part": {
+    "id": "A",
+    "name": "Part A (enquiry)",
+    "L": 400,
+    "W": 300,
+    "H": 250,
+    "mass_kg": 14
+   },
+   "parts": {
+    "A": {
+     "id": "A",
+     "name": "Part A (enquiry)",
+     "L": 400,
+     "W": 300,
+     "H": 250,
+     "mass_kg": 14
+    }
+   },
+   "unit": {
+    "id": "A",
+    "L": 400,
+    "W": 300,
+    "H": 250,
+    "mass_kg": 14,
+    "n": 1
+   },
+   "pallet_type": "EUR",
+   "pallet": {
+    "name": "EUR pallet 1200x800",
+    "L": 1200,
+    "W": 800,
+    "H": 144,
+    "max_load_kg": 1500
+   },
+   "pattern": [
+    {
+     "x": 150,
+     "y": 200,
+     "rot": 90
+    },
+    {
+     "x": 150,
+     "y": 600,
+     "rot": 90
+    },
+    {
+     "x": 450,
+     "y": 200,
+     "rot": 90
+    },
+    {
+     "x": 450,
+     "y": 600,
+     "rot": 90
+    },
+    {
+     "x": 750,
+     "y": 200,
+     "rot": 90
+    },
+    {
+     "x": 750,
+     "y": 600,
+     "rot": 90
+    },
+    {
+     "x": 1050,
+     "y": 200,
+     "rot": 90
+    },
+    {
+     "x": 1050,
+     "y": 600,
+     "rot": 90
+    }
+   ],
+   "layers": 5,
+   "per_pallet": 40,
+   "stations": 2,
+   "pallet_interval_min": 5,
+   "rules": {
+    "_note": "The rule set the company owns. All thresholds are ESTIMATES INVENTED FOR THE DEMO unless a source is named; each is shown next to the calculation that uses it.",
+    "payload_margin": 0.1,
+    "reach_margin": 0.05,
+    "cycle_margin": 0.1,
+    "grip_safety_factor": 2,
+    "grip_safety_factor_note": "vacuum holding force >= S x m x (g + a); S = 2 for top grip on porous cardboard (rule of thumb used by vacuum suppliers)",
+    "vertical_accel_mps2": 5,
+    "approach_clearance_mm": 120,
+    "travel_clearance_mm": 100,
+    "settle_s": 0.2,
+    "load_accel_derate": 0.5,
+    "pallets": {
+     "EUR": {
+      "name": "EUR pallet 1200x800",
+      "L": 1200,
+      "W": 800,
+      "H": 144,
+      "max_load_kg": 1500
+     },
+     "IND": {
+      "name": "Industrial pallet 1200x1000",
+      "L": 1200,
+      "W": 1000,
+      "H": 150,
+      "max_load_kg": 1500
+     },
+     "HALF": {
+      "name": "Half pallet 800x600",
+      "L": 800,
+      "W": 600,
+      "H": 144,
+      "max_load_kg": 500
+     }
+    },
+    "two_stations_if_pallet_interval_below_min": 15,
+    "fence_margin_mm": 600,
+    "fence_height_mm": 2200,
+    "pedestal_options_mm": [
+     0,
+     200,
+     400,
+     600,
+     800,
+     1000
+    ],
+    "prices_eur": {
+     "pedestal_per_100mm": [
+      350,
+      500
+     ],
+     "infeed_stop_section": [
+      6000,
+      9000
+     ],
+     "pallet_station": [
+      2500,
+      4000
+     ],
+     "safety_fenced_base": [
+      9000,
+      13000
+     ],
+     "light_curtain_muting_per_station": [
+      3500,
+      5000
+     ],
+     "safety_cobot_scanner": [
+      6000,
+      9000
+     ],
+     "controls_software": [
+      12000,
+      18000
+     ],
+     "engineering_commissioning_frac": [
+      0.22,
+      0.3
+     ]
+    },
+    "payback": {
+     "work_days_per_year": 230,
+     "hours_per_shift": 7.5,
+     "running_cost_frac": 0.03
+    }
+   },
+   "layout": {
+    "base_h": 400,
+    "pallet_distance": 750,
+    "pick_radius": 941,
+    "infeed": {
+     "x": 150,
+     "y": 941,
+     "z": 800,
+     "yaw": 90
+    },
+    "pallets": [
+     {
+      "id": "A",
+      "frame": {
+       "x": 1550,
+       "y": -600,
+       "z": 144,
+       "yaw": 90
+      }
+     },
+     {
+      "id": "B",
+      "frame": {
+       "x": -1550,
+       "y": 600,
+       "z": 144,
+       "yaw": -90
+      }
+     }
+    ],
+    "fence": {
+     "xmin": -2150,
+     "xmax": 2150,
+     "ymin": -1200,
+     "ymax": 1940.95,
+     "zmin": 0,
+     "zmax": 2200
+    },
+    "working_area": {
+     "xmin": -1950,
+     "xmax": 1950,
+     "ymin": -1000,
+     "ymax": 1740.95,
+     "zmin": 100,
+     "zmax": 2800
+    },
+    "footprint": [
+     3141,
+     4300
+    ],
+    "taught": {
+     "home": [
+      0,
+      941,
+      1600
+     ],
+     "clear_xy": [
+      0,
+      753
+     ]
+    }
+   },
+   "checks": [
+    {
+     "id": "payload",
+     "label": "Payload including gripper",
+     "formula": "n x part mass + gripper mass <= rated payload x (1 - margin)",
+     "inputs": [
+      {
+       "name": "part mass",
+       "value": 14,
+       "unit": "kg",
+       "source": "part data"
+      },
+      {
+       "name": "parts per pick",
+       "value": 1,
+       "unit": "",
+       "source": "concept"
+      },
+      {
+       "name": "gripper mass",
+       "value": 2.2,
+       "unit": "kg",
+       "source": "gripper datasheet"
+      },
+      {
+       "name": "rated payload",
+       "value": 40,
+       "unit": "kg",
+       "source": "robot datasheet"
+      },
+      {
+       "name": "margin",
+       "value": 10,
+       "unit": "%",
+       "source": "house rule"
+      }
+     ],
+     "value": 16.2,
+     "limit": 36,
+     "unit": "kg",
+     "ok": true,
+     "margin_pct": 55
+    },
+    {
+     "id": "gripper_type",
+     "label": "Gripper principle fits product",
+     "formula": "gripper suits: carton_closed",
+     "inputs": [
+      {
+       "name": "product type",
+       "value": "carton_closed",
+       "unit": "",
+       "source": "customer"
+      }
+     ],
+     "value": 1,
+     "limit": 1,
+     "unit": "",
+     "ok": true
+    },
+    {
+     "id": "gripper_payload",
+     "label": "Gripper rated load",
+     "formula": "n x part mass <= gripper max payload",
+     "inputs": [
+      {
+       "name": "gripper max payload",
+       "value": 18,
+       "unit": "kg",
+       "source": "gripper datasheet"
+      }
+     ],
+     "value": 14,
+     "limit": 18,
+     "unit": "kg",
+     "ok": true
+    },
+    {
+     "id": "gripper_overhang",
+     "label": "Gripper stays inside part outline",
+     "formula": "gripper footprint <= pick unit footprint (else it collides with neighbouring parts)",
+     "inputs": [
+      {
+       "name": "gripper footprint",
+       "value": "297 x 123",
+       "unit": "mm",
+       "source": "gripper data"
+      },
+      {
+       "name": "pick unit",
+       "value": "400 x 300",
+       "unit": "mm",
+       "source": "part geometry"
+      }
+     ],
+     "value": 0,
+     "limit": 0,
+     "unit": "mm overhang",
+     "ok": true
+    },
+    {
+     "id": "grip_force",
+     "label": "Vacuum holding force",
+     "formula": "vacuum x covered area x fill factor >= S x m x (g + a)",
+     "inputs": [
+      {
+       "name": "vacuum on cardboard",
+       "value": 35,
+       "unit": "kPa",
+       "source": "gripper data (estimate)"
+      },
+      {
+       "name": "covered area",
+       "value": 36531,
+       "unit": "mm2",
+       "source": "gripper and part geometry"
+      },
+      {
+       "name": "fill factor",
+       "value": 0.35,
+       "unit": "",
+       "source": "gripper data (estimate)"
+      },
+      {
+       "name": "safety factor S",
+       "value": 2,
+       "unit": "",
+       "source": "house rule"
+      },
+      {
+       "name": "vertical acceleration",
+       "value": 5,
+       "unit": "m/s2",
+       "source": "house rule"
+      }
+     ],
+     "value": 447.5,
+     "limit": 414.68,
+     "unit": "N",
+     "ok": true,
+     "sense": ">=",
+     "margin_pct": 7.9
+    },
+    {
+     "id": "mount",
+     "label": "Gripper class fits robot class",
+     "formula": "gripper for: cobot, palletiser",
+     "inputs": [
+      {
+       "name": "robot class",
+       "value": "palletiser",
+       "unit": "",
+       "source": "robot data"
+      }
+     ],
+     "value": 1,
+     "limit": 1,
+     "unit": "",
+     "ok": true
+    },
+    {
+     "id": "pattern",
+     "label": "Pallet pattern exists",
+     "formula": "units per layer x layers within stack height",
+     "inputs": [
+      {
+       "name": "pallet",
+       "value": "EUR pallet 1200x800",
+       "unit": "",
+       "source": "customer"
+      },
+      {
+       "name": "units per layer",
+       "value": 8,
+       "unit": "",
+       "source": "pattern (computed)"
+      },
+      {
+       "name": "layers",
+       "value": 5,
+       "unit": "",
+       "source": "floor((stack - pallet) / unit height)"
+      }
+     ],
+     "value": 40,
+     "limit": 1,
+     "unit": "units per pallet",
+     "ok": true,
+     "sense": ">="
+    },
+    {
+     "id": "reach",
+     "label": "Reach to every pick and place position, all layers",
+     "formula": "r_min <= |wrist - shoulder| <= reach x (1 - margin), wrist = TCP + gripper height",
+     "inputs": [
+      {
+       "name": "datasheet reach",
+       "value": 2091,
+       "unit": "mm",
+       "source": "robot datasheet"
+      },
+      {
+       "name": "reach margin",
+       "value": 5,
+       "unit": "%",
+       "source": "house rule"
+      },
+      {
+       "name": "inner limit r_min",
+       "value": 550,
+       "unit": "mm",
+       "source": "estimate"
+      },
+      {
+       "name": "pedestal height",
+       "value": 400,
+       "unit": "mm",
+       "source": "layout (computed)"
+      },
+      {
+       "name": "shoulder height on robot",
+       "value": 650,
+       "unit": "mm",
+       "source": "estimate"
+      },
+      {
+       "name": "gripper height",
+       "value": 158,
+       "unit": "mm",
+       "source": "gripper data"
+      },
+      {
+       "name": "positions checked",
+       "value": 162,
+       "unit": "",
+       "source": "pattern x layers"
+      },
+      {
+       "name": "critical position",
+       "value": "A/L3/S4",
+       "unit": "",
+       "source": "computed"
+      }
+     ],
+     "value": 961.8,
+     "limit": 550,
+     "unit": "mm",
+     "ok": true,
+     "fails": 0,
+     "critical": "A/L3/S4",
+     "slack_mm": 411.8,
+     "geom": {
+      "tcp": [
+       950,
+       -150,
+       894
+      ],
+      "wrist": [
+       950,
+       -150,
+       1052
+      ]
+     },
+     "sense": ">=",
+     "margin_pct": 20.7
+    },
+    {
+     "id": "cycle",
+     "label": "Cycle time against required rate",
+     "formula": "worst cycle = t(path, loaded) + t(path, empty) + grip + release + settle;  path = lift + horizontal + lower;  must be <= 60/rate x parts per pick x (1 - margin)",
+     "inputs": [
+      {
+       "name": "required rate",
+       "value": 8,
+       "unit": "/min",
+       "source": "customer"
+      },
+      {
+       "name": "parts per pick",
+       "value": 1,
+       "unit": "",
+       "source": "concept"
+      },
+      {
+       "name": "path speed",
+       "value": 5,
+       "unit": "m/s",
+       "source": "estimate (invented)"
+      },
+      {
+       "name": "acceleration loaded",
+       "value": 15.95,
+       "unit": "m/s2",
+       "source": "estimate, derated by load"
+      },
+      {
+       "name": "grip + release",
+       "value": 0.55,
+       "unit": "s",
+       "source": "gripper data (estimate)"
+      },
+      {
+       "name": "longest path (one way)",
+       "value": 3442.6,
+       "unit": "mm",
+       "source": "layout (computed)"
+      },
+      {
+       "name": "critical position",
+       "value": "A/L1/S1",
+       "unit": "",
+       "source": "computed"
+      },
+      {
+       "name": "margin",
+       "value": 10,
+       "unit": "%",
+       "source": "house rule"
+      }
+     ],
+     "value": 2.9,
+     "limit": 6.75,
+     "unit": "s",
+     "ok": true,
+     "avg_s": 2.59,
+     "max_rate_per_min": 18.6,
+     "margin_pct": 57.1
+    },
+    {
+     "id": "pallet_load",
+     "label": "Pallet load",
+     "formula": "units per pallet x mass <= pallet load limit",
+     "inputs": [
+      {
+       "name": "units per pallet",
+       "value": 40,
+       "unit": "",
+       "source": "computed"
+      },
+      {
+       "name": "load limit",
+       "value": 1500,
+       "unit": "kg",
+       "source": "pallet standard"
+      }
+     ],
+     "value": 560,
+     "limit": 1500,
+     "unit": "kg",
+     "ok": true
+    }
+   ],
+   "price": {
+    "items": [
+     {
+      "name": "Robot KUKA KR 40 PA",
+      "lo": 48000,
+      "hi": 60000,
+      "source": "price list (invented for demo)"
+     },
+     {
+      "name": "Gripper Schmalz FXCB area gripper 297x123 (cobot set)",
+      "lo": 3500,
+      "hi": 5000,
+      "source": "price list (invented for demo)"
+     },
+     {
+      "name": "Pedestal 400 mm",
+      "lo": 1400,
+      "hi": 2000,
+      "source": "price list (invented for demo)"
+     },
+     {
+      "name": "Infeed section with stop and part sensor",
+      "lo": 6000,
+      "hi": 9000,
+      "source": "price list (invented for demo)"
+     },
+     {
+      "name": "Pallet station x 2",
+      "lo": 5000,
+      "hi": 8000,
+      "source": "price list (invented for demo)"
+     },
+     {
+      "name": "Safety: fence, interlocked door, safety controller",
+      "lo": 9000,
+      "hi": 13000,
+      "source": "price list (invented for demo)"
+     },
+     {
+      "name": "Safety: light curtain with muting x 2",
+      "lo": 7000,
+      "hi": 10000,
+      "source": "price list (invented for demo)"
+     },
+     {
+      "name": "Controls, HMI, software",
+      "lo": 12000,
+      "hi": 18000,
+      "source": "price list (invented for demo)"
+     },
+     {
+      "name": "Engineering and commissioning",
+      "lo": 20218,
+      "hi": 37500,
+      "source": "price list (invented for demo)"
+     }
+    ],
+    "lo": 112000,
+    "hi": 163000,
+    "mid": 137500
+   },
+   "commercial": {
+    "price": {
+     "items": [
+      {
+       "name": "Robot KUKA KR 40 PA",
+       "lo": 48000,
+       "hi": 60000,
+       "source": "price list (invented for demo)"
+      },
+      {
+       "name": "Gripper Schmalz FXCB area gripper 297x123 (cobot set)",
+       "lo": 3500,
+       "hi": 5000,
+       "source": "price list (invented for demo)"
+      },
+      {
+       "name": "Pedestal 400 mm",
+       "lo": 1400,
+       "hi": 2000,
+       "source": "price list (invented for demo)"
+      },
+      {
+       "name": "Infeed section with stop and part sensor",
+       "lo": 6000,
+       "hi": 9000,
+       "source": "price list (invented for demo)"
+      },
+      {
+       "name": "Pallet station x 2",
+       "lo": 5000,
+       "hi": 8000,
+       "source": "price list (invented for demo)"
+      },
+      {
+       "name": "Safety: fence, interlocked door, safety controller",
+       "lo": 9000,
+       "hi": 13000,
+       "source": "price list (invented for demo)"
+      },
+      {
+       "name": "Safety: light curtain with muting x 2",
+       "lo": 7000,
+       "hi": 10000,
+       "source": "price list (invented for demo)"
+      },
+      {
+       "name": "Controls, HMI, software",
+       "lo": 12000,
+       "hi": 18000,
+       "source": "price list (invented for demo)"
+      },
+      {
+       "name": "Engineering and commissioning",
+       "lo": 20218,
+       "hi": 37500,
+       "source": "price list (invented for demo)"
+      }
+     ],
+     "lo": 112000,
+     "hi": 163000,
+     "mid": 137500
+    }
+   },
+   "safety": {
+    "devices": [
+     {
+      "id": "fence",
+      "name": "Guard fence 2.2 m"
+     },
+     {
+      "id": "door",
+      "name": "Access door with interlock and guard locking"
+     },
+     {
+      "id": "lc_A",
+      "name": "Light curtain with muting, pallet station A"
+     },
+     {
+      "id": "lc_B",
+      "name": "Light curtain with muting, pallet station B"
+     },
+     {
+      "id": "estop",
+      "name": "Emergency stop"
+     }
+    ],
+    "note": "proposal for the price range only; the safety concept is fixed in the risk assessment by a person"
+   },
+   "engineer_items": [
+    {
+     "id": "margin_grip_force",
+     "why": "Vacuum holding force: only 7.9 % above the limit that already includes the house margin; confirm with real data",
+     "source": "computed"
+    },
+    {
+     "id": "surface",
+     "why": "vacuum grip assumes a closed, flat, reasonably airtight top surface: confirm with a sample carton",
+     "source": "house rule"
+    },
+    {
+     "id": "pallet_logistics",
+     "why": "a pallet is full every 5 min: two stations are planned; who brings empty pallets and removes full ones?",
+     "source": "computed from rate and pattern"
+    },
+    {
+     "id": "risk_assessment",
+     "why": "the risk assessment of the final cell and the feasibility check stay with an engineer; this concept does not replace them",
+     "source": "always"
+    }
+   ],
+   "rejected": [
+    {
+     "robot": "Universal Robots UR10e",
+     "robot_id": "ur10e",
+     "tried": "Schmalz FXCB area gripper 297x123 (cobot set), 1 per pick",
+     "fails": [
+      {
+       "id": "payload",
+       "label": "Payload including gripper",
+       "value": 16.2,
+       "limit": 11.25,
+       "unit": "kg",
+       "sense": "<="
+      }
+     ]
+    },
+    {
+     "robot": "Universal Robots UR20",
+     "robot_id": "ur20",
+     "tried": "Schmalz FXCB area gripper 297x123 (cobot set), 1 per pick",
+     "fails": [
+      {
+       "id": "cycle",
+       "label": "Cycle time against required rate",
+       "value": 8.32,
+       "limit": 6.75,
+       "unit": "s",
+       "sense": "<="
+      }
+     ]
+    },
+    {
+     "robot": "Universal Robots UR30",
+     "robot_id": "ur30",
+     "tried": "Schmalz FXCB area gripper 297x123 (cobot set), 1 per pick",
+     "fails": [
+      {
+       "id": "reach",
+       "label": "Reach to every pick and place position, all layers",
+       "value": 1267.7,
+       "limit": 1235,
+       "unit": "mm",
+       "sense": "<="
+      },
+      {
+       "id": "cycle",
+       "label": "Cycle time against required rate",
+       "value": 8.48,
+       "limit": 6.75,
+       "unit": "s",
+       "sense": "<="
+      }
+     ]
+    },
+    {
+     "robot": "FANUC CRX-25iA",
+     "robot_id": "crx25ia",
+     "tried": "Schmalz FXCB area gripper 297x123 (cobot set), 1 per pick",
+     "fails": [
+      {
+       "id": "cycle",
+       "label": "Cycle time against required rate",
+       "value": 8.45,
+       "limit": 6.75,
+       "unit": "s",
+       "sense": "<="
+      }
+     ]
+    },
+    {
+     "robot": "Doosan H2515",
+     "robot_id": "h2515",
+     "tried": "Schmalz FXCB area gripper 297x123 (cobot set), 1 per pick",
+     "fails": [
+      {
+       "id": "cycle",
+       "label": "Cycle time against required rate",
+       "value": 7.99,
+       "limit": 6.75,
+       "unit": "s",
+       "sense": "<="
+      }
+     ]
+    }
+   ],
+   "alternatives": [
+    {
+     "key": "kr40pa+fmp380x1",
+     "robot": "KUKA KR 40 PA",
+     "gripper": "Schmalz FMP area gripper 380x130",
+     "n": 1,
+     "price": [
+      113000,
+      163000
+     ],
+     "min_margin_pct": 20.7
+    },
+    {
+     "key": "mpl80+fxcb300x1",
+     "robot": "Yaskawa MPL80II",
+     "gripper": "Schmalz FXCB area gripper 297x123 (cobot set)",
+     "n": 1,
+     "price": [
+      122000,
+      174000
+     ],
+     "min_margin_pct": 7.9
+    },
+    {
+     "key": "mpl80+fmp380x1",
+     "robot": "Yaskawa MPL80II",
+     "gripper": "Schmalz FMP area gripper 380x130",
+     "n": 1,
+     "price": [
+      122000,
+      175000
+     ],
+     "min_margin_pct": 21.1
+    },
+    {
+     "key": "irb460+fxcb300x1",
+     "robot": "ABB IRB 460",
+     "gripper": "Schmalz FXCB area gripper 297x123 (cobot set)",
+     "n": 1,
+     "price": [
+      128000,
+      182000
+     ],
+     "min_margin_pct": 7.9
+    },
+    {
+     "key": "irb460+fmp380x1",
+     "robot": "ABB IRB 460",
+     "gripper": "Schmalz FMP area gripper 380x130",
+     "n": 1,
+     "price": [
+      130000,
+      184000
+     ],
+     "min_margin_pct": 22.8
+    }
+   ],
+   "questions": [
+    {
+     "key": "dims",
+     "label": "Outer dimensions",
+     "question": "What are the outer dimensions (L x W x H) of the unit?",
+     "kind": "decides",
+     "why": "the answer changes the concept (pallet pattern, layers, gripper size, reach)",
+     "detail": [
+      "300 x 200 x 150 mm -> no feasible cell",
+      "400 x 300 x 250 mm -> kr40pa",
+      "600 x 400 x 400 mm -> kr40pa"
+     ]
+    },
+    {
+     "key": "space",
+     "label": "Available space",
+     "question": "How much floor space is available for the cell (length x width)?",
+     "kind": "decides",
+     "why": "the answer changes the concept (layout fit)",
+     "detail": [
+      "3500 x 3000 mm -> no feasible cell",
+      "6000 x 5000 mm -> kr40pa",
+      "9000 x 8000 mm -> kr40pa"
+     ]
+    },
+    {
+     "key": "pallet_type",
+     "label": "Pallet",
+     "question": "Which pallet is used (Euro 1200x800, industrial 1200x1000, half pallet)?",
+     "kind": "confirm",
+     "why": "assumed EUR; the concept is the same across the plausible range",
+     "detail": [
+      "EUR -> kr40pa",
+      "EUR -> kr40pa",
+      "IND -> kr40pa"
+     ]
+    },
+    {
+     "key": "infeed_height_mm",
+     "label": "Infeed height",
+     "question": "How high is the conveyor surface where the units arrive?",
+     "kind": "confirm",
+     "why": "assumed 800 mm; the concept is the same across the plausible range",
+     "detail": [
+      "600 mm -> kr40pa",
+      "800 mm -> kr40pa",
+      "1000 mm -> kr40pa"
+     ]
+    },
+    {
+     "key": "shifts",
+     "label": "Shifts per day",
+     "question": "How many shifts per day does the line run?",
+     "kind": "commercial",
+     "why": "needed for the payback calculation"
+    },
+    {
+     "key": "operators_per_shift",
+     "label": "People palletising per shift",
+     "question": "How many people palletise per shift today?",
+     "kind": "commercial",
+     "why": "needed for the payback calculation"
+    },
+    {
+     "key": "labour_eur_h",
+     "label": "Labour cost",
+     "question": "What is the full labour cost per hour?",
+     "kind": "commercial",
+     "why": "needed for the payback calculation"
+    },
+    {
+     "key": "budget_eur",
+     "label": "Budget",
+     "question": "Is there a budget frame for the investment?",
+     "kind": "commercial",
+     "why": "needed to say whether the price range is a lead"
+    }
+   ],
+   "signals": [
+    {
+     "id": "part_present",
+     "type": "DI",
+     "text": "part at infeed stop"
+    },
+    {
+     "id": "vacuum",
+     "type": "DO",
+     "text": "vacuum on"
+    },
+    {
+     "id": "vacuum_ok",
+     "type": "DI",
+     "text": "vacuum switch reached"
+    },
+    {
+     "id": "vacuum_kpa",
+     "type": "AI",
+     "text": "vacuum level"
+    },
+    {
+     "id": "air_bar",
+     "type": "AI",
+     "text": "compressed air supply"
+    },
+    {
+     "id": "door_closed",
+     "type": "SI",
+     "text": "access door closed and locked"
+    },
+    {
+     "id": "lc_A_free",
+     "type": "SI",
+     "text": "light curtain station A free"
+    },
+    {
+     "id": "pallet_A_present",
+     "type": "DI",
+     "text": "pallet present station A"
+    },
+    {
+     "id": "lc_B_free",
+     "type": "SI",
+     "text": "light curtain station B free"
+    },
+    {
+     "id": "pallet_B_present",
+     "type": "DI",
+     "text": "pallet present station B"
+    },
+    {
+     "id": "estop_ok",
+     "type": "SI",
+     "text": "emergency stop circuit ok"
+    }
+   ],
+   "program": {
+    "version": 1,
+    "part": "A",
+    "text": "# RCP 1 - neutral robot cell program. Units mm, deg, mm/s, s. Positions are TCP positions in the named frame.\nPROGRAM pal_cell-001_A\nCELL cell-001\nPART A\nGRIPPER fxcb300\nVERSION 1\nFRAME world 0 0 0 0\nFRAME infeed 150 941 800 90\nFRAME pallet_A 1550 -600 144 90\nFRAME pallet_B -1550 600 144 -90\nPOINT home world 0 941 1600\nPOINT clear world 0 753 1950\nPOINT pick_above infeed 200 150 370\nPOINT pick infeed 200 150 245\nPATTERN stack ON pallet_A,pallet_B LAYERS 5 PITCH 250 INTERLOCK mirror\nSLOT 1 150 200 90\nSLOT 2 150 600 90\nSLOT 3 450 200 90\nSLOT 4 450 600 90\nSLOT 5 750 200 90\nSLOT 6 750 600 90\nSLOT 7 1050 200 90\nSLOT 8 1050 600 90\nOFFSET place_above 0 0 120\nOFFSET place 0 0 -3\nPARAM speed_pick 250\nPARAM speed_place 150\nPARAM speed_travel 100\nPARAM vac_timeout 1\nSTEPS\n10 MOVEJ home\n20 WAIT part_present=1 TIMEOUT 30 ERR E-201\n30 MOVEJ pick_above\n40 MOVEL pick SPEED speed_pick\n50 SET vacuum=1\n60 WAIT vacuum_ok=1 TIMEOUT vac_timeout ERR E-101\n70 MOVEL pick_above\n80 MOVEJ clear\n90 MOVEJ slot+place_above\n100 MOVEL slot+place SPEED speed_place\n110 SET vacuum=0\n120 WAIT vacuum_ok=0 TIMEOUT 0.5 ERR E-103\n130 MOVEL slot+place_above\n140 NEXT slot ON_FULL pallet_change\n150 GOTO 20\nEND\n",
+    "provenance": {
+     "home.x": {
+      "kind": "fixed in the cell",
+      "text": "from the cell layout (concept stage); same value for every part within a cell, different per cell: taught position / fixture, does not depend on the part"
+     },
+     "home.y": {
+      "kind": "fixed in the cell",
+      "text": "from the cell layout (concept stage); same value for every part within a cell, different per cell: taught position / fixture, does not depend on the part"
+     },
+     "home.z": {
+      "kind": "fixed in the cell",
+      "text": "from the cell layout (concept stage); same value for every part within a cell, different per cell: taught position / fixture, does not depend on the part"
+     },
+     "clear.x": {
+      "kind": "fixed in the cell",
+      "text": "from the cell layout (concept stage); same value for every part within a cell, different per cell: taught position / fixture, does not depend on the part"
+     },
+     "clear.y": {
+      "kind": "fixed in the cell",
+      "text": "from the cell layout (concept stage); same value for every part within a cell, different per cell: taught position / fixture, does not depend on the part"
+     },
+     "clear.z": {
+      "kind": "part geometry + fixture / tray + house convention",
+      "text": "= part height + maximum stack height of the cell + 100 (house convention, same in every cell)"
+     },
+     "pick_above.x": {
+      "kind": "part geometry",
+      "text": "= 0.5 x part length"
+     },
+     "pick_above.y": {
+      "kind": "part geometry",
+      "text": "= 0.5 x part width"
+     },
+     "pick_above.z": {
+      "kind": "part geometry + house convention",
+      "text": "= part height + 120 (house convention, same in every cell)"
+     },
+     "pick.x": {
+      "kind": "part geometry",
+      "text": "= 0.5 x part length"
+     },
+     "pick.y": {
+      "kind": "part geometry",
+      "text": "= 0.5 x part width"
+     },
+     "pick.z": {
+      "kind": "part geometry + gripper",
+      "text": "= part height - gripper seal compression"
+     },
+     "place_above.dz": {
+      "kind": "house convention",
+      "text": "always 120 in every existing program: house convention, no derivation"
+     },
+     "place.dz": {
+      "kind": "gripper + house convention",
+      "text": "= - gripper seal compression + 2 (house convention, same in every cell)"
+     },
+     "pattern.pitch": {
+      "kind": "part geometry",
+      "text": "= part height"
+     },
+     "param.speed_pick": {
+      "kind": "house convention",
+      "text": "always 250 in every existing program: house convention, no derivation"
+     },
+     "param.speed_place": {
+      "kind": "house convention",
+      "text": "always 150 in every existing program: house convention, no derivation"
+     },
+     "param.speed_travel": {
+      "kind": "house convention",
+      "text": "always 100 in every existing program: house convention, no derivation"
+     },
+     "param.vac_timeout": {
+      "kind": "house convention",
+      "text": "always 1 in every existing program: house convention, no derivation"
+     }
+    },
+    "position_checks": {
+     "total": 164,
+     "critical": {
+      "id": "pallet_A/L3/S4/place",
+      "slack_mm": 411.8,
+      "world": [
+       950,
+       -150,
+       891
+      ]
+     },
+     "positions": [
+      {
+       "id": "home",
+       "w": [
+        0,
+        941,
+        1600
+       ],
+       "ok": true,
+       "layer": 0
+      },
+      {
+       "id": "clear",
+       "w": [
+        0,
+        753,
+        1950
+       ],
+       "ok": true,
+       "layer": 0
+      },
+      {
+       "id": "pick_above",
+       "w": [
+        0,
+        1141,
+        1170
+       ],
+       "ok": true,
+       "layer": 0
+      },
+      {
+       "id": "pick",
+       "w": [
+        0,
+        1141,
+        1045
+       ],
+       "ok": true,
+       "layer": 0
+      },
+      {
+       "id": "pallet_A/L1/S1/place",
+       "w": [
+        1350,
+        -450,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L1/S1/place_above",
+       "w": [
+        1350,
+        -450,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L1/S2/place",
+       "w": [
+        950,
+        -450,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L1/S2/place_above",
+       "w": [
+        950,
+        -450,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L1/S3/place",
+       "w": [
+        1350,
+        -150,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L1/S3/place_above",
+       "w": [
+        1350,
+        -150,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L1/S4/place",
+       "w": [
+        950,
+        -150,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L1/S4/place_above",
+       "w": [
+        950,
+        -150,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L1/S5/place",
+       "w": [
+        1350,
+        150,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L1/S5/place_above",
+       "w": [
+        1350,
+        150,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L1/S6/place",
+       "w": [
+        950,
+        150,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L1/S6/place_above",
+       "w": [
+        950,
+        150,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L1/S7/place",
+       "w": [
+        1350,
+        450,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L1/S7/place_above",
+       "w": [
+        1350,
+        450,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L1/S8/place",
+       "w": [
+        950,
+        450,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L1/S8/place_above",
+       "w": [
+        950,
+        450,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_A/L2/S1/place",
+       "w": [
+        950,
+        450,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L2/S1/place_above",
+       "w": [
+        950,
+        450,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L2/S2/place",
+       "w": [
+        1350,
+        450,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L2/S2/place_above",
+       "w": [
+        1350,
+        450,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L2/S3/place",
+       "w": [
+        950,
+        150,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L2/S3/place_above",
+       "w": [
+        950,
+        150,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L2/S4/place",
+       "w": [
+        1350,
+        150,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L2/S4/place_above",
+       "w": [
+        1350,
+        150,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L2/S5/place",
+       "w": [
+        950,
+        -150,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L2/S5/place_above",
+       "w": [
+        950,
+        -150,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L2/S6/place",
+       "w": [
+        1350,
+        -150,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L2/S6/place_above",
+       "w": [
+        1350,
+        -150,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L2/S7/place",
+       "w": [
+        950,
+        -450,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L2/S7/place_above",
+       "w": [
+        950,
+        -450,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L2/S8/place",
+       "w": [
+        1350,
+        -450,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L2/S8/place_above",
+       "w": [
+        1350,
+        -450,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_A/L3/S1/place",
+       "w": [
+        1350,
+        -450,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L3/S1/place_above",
+       "w": [
+        1350,
+        -450,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L3/S2/place",
+       "w": [
+        950,
+        -450,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L3/S2/place_above",
+       "w": [
+        950,
+        -450,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L3/S3/place",
+       "w": [
+        1350,
+        -150,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L3/S3/place_above",
+       "w": [
+        1350,
+        -150,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L3/S4/place",
+       "w": [
+        950,
+        -150,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L3/S4/place_above",
+       "w": [
+        950,
+        -150,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L3/S5/place",
+       "w": [
+        1350,
+        150,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L3/S5/place_above",
+       "w": [
+        1350,
+        150,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L3/S6/place",
+       "w": [
+        950,
+        150,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L3/S6/place_above",
+       "w": [
+        950,
+        150,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L3/S7/place",
+       "w": [
+        1350,
+        450,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L3/S7/place_above",
+       "w": [
+        1350,
+        450,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L3/S8/place",
+       "w": [
+        950,
+        450,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L3/S8/place_above",
+       "w": [
+        950,
+        450,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_A/L4/S1/place",
+       "w": [
+        950,
+        450,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L4/S1/place_above",
+       "w": [
+        950,
+        450,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L4/S2/place",
+       "w": [
+        1350,
+        450,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L4/S2/place_above",
+       "w": [
+        1350,
+        450,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L4/S3/place",
+       "w": [
+        950,
+        150,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L4/S3/place_above",
+       "w": [
+        950,
+        150,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L4/S4/place",
+       "w": [
+        1350,
+        150,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L4/S4/place_above",
+       "w": [
+        1350,
+        150,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L4/S5/place",
+       "w": [
+        950,
+        -150,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L4/S5/place_above",
+       "w": [
+        950,
+        -150,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L4/S6/place",
+       "w": [
+        1350,
+        -150,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L4/S6/place_above",
+       "w": [
+        1350,
+        -150,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L4/S7/place",
+       "w": [
+        950,
+        -450,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L4/S7/place_above",
+       "w": [
+        950,
+        -450,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L4/S8/place",
+       "w": [
+        1350,
+        -450,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L4/S8/place_above",
+       "w": [
+        1350,
+        -450,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_A/L5/S1/place",
+       "w": [
+        1350,
+        -450,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_A/L5/S1/place_above",
+       "w": [
+        1350,
+        -450,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_A/L5/S2/place",
+       "w": [
+        950,
+        -450,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_A/L5/S2/place_above",
+       "w": [
+        950,
+        -450,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_A/L5/S3/place",
+       "w": [
+        1350,
+        -150,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_A/L5/S3/place_above",
+       "w": [
+        1350,
+        -150,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_A/L5/S4/place",
+       "w": [
+        950,
+        -150,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_A/L5/S4/place_above",
+       "w": [
+        950,
+        -150,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_A/L5/S5/place",
+       "w": [
+        1350,
+        150,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_A/L5/S5/place_above",
+       "w": [
+        1350,
+        150,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_A/L5/S6/place",
+       "w": [
+        950,
+        150,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_A/L5/S6/place_above",
+       "w": [
+        950,
+        150,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_A/L5/S7/place",
+       "w": [
+        1350,
+        450,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_A/L5/S7/place_above",
+       "w": [
+        1350,
+        450,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_A/L5/S8/place",
+       "w": [
+        950,
+        450,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_A/L5/S8/place_above",
+       "w": [
+        950,
+        450,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L1/S1/place",
+       "w": [
+        -1350,
+        450,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L1/S1/place_above",
+       "w": [
+        -1350,
+        450,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L1/S2/place",
+       "w": [
+        -950,
+        450,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L1/S2/place_above",
+       "w": [
+        -950,
+        450,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L1/S3/place",
+       "w": [
+        -1350,
+        150,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L1/S3/place_above",
+       "w": [
+        -1350,
+        150,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L1/S4/place",
+       "w": [
+        -950,
+        150,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L1/S4/place_above",
+       "w": [
+        -950,
+        150,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L1/S5/place",
+       "w": [
+        -1350,
+        -150,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L1/S5/place_above",
+       "w": [
+        -1350,
+        -150,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L1/S6/place",
+       "w": [
+        -950,
+        -150,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L1/S6/place_above",
+       "w": [
+        -950,
+        -150,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L1/S7/place",
+       "w": [
+        -1350,
+        -450,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L1/S7/place_above",
+       "w": [
+        -1350,
+        -450,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L1/S8/place",
+       "w": [
+        -950,
+        -450,
+        391
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L1/S8/place_above",
+       "w": [
+        -950,
+        -450,
+        514
+       ],
+       "ok": true,
+       "layer": 1
+      },
+      {
+       "id": "pallet_B/L2/S1/place",
+       "w": [
+        -950,
+        -450,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L2/S1/place_above",
+       "w": [
+        -950,
+        -450,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L2/S2/place",
+       "w": [
+        -1350,
+        -450,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L2/S2/place_above",
+       "w": [
+        -1350,
+        -450,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L2/S3/place",
+       "w": [
+        -950,
+        -150,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L2/S3/place_above",
+       "w": [
+        -950,
+        -150,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L2/S4/place",
+       "w": [
+        -1350,
+        -150,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L2/S4/place_above",
+       "w": [
+        -1350,
+        -150,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L2/S5/place",
+       "w": [
+        -950,
+        150,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L2/S5/place_above",
+       "w": [
+        -950,
+        150,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L2/S6/place",
+       "w": [
+        -1350,
+        150,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L2/S6/place_above",
+       "w": [
+        -1350,
+        150,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L2/S7/place",
+       "w": [
+        -950,
+        450,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L2/S7/place_above",
+       "w": [
+        -950,
+        450,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L2/S8/place",
+       "w": [
+        -1350,
+        450,
+        641
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L2/S8/place_above",
+       "w": [
+        -1350,
+        450,
+        764
+       ],
+       "ok": true,
+       "layer": 2
+      },
+      {
+       "id": "pallet_B/L3/S1/place",
+       "w": [
+        -1350,
+        450,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L3/S1/place_above",
+       "w": [
+        -1350,
+        450,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L3/S2/place",
+       "w": [
+        -950,
+        450,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L3/S2/place_above",
+       "w": [
+        -950,
+        450,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L3/S3/place",
+       "w": [
+        -1350,
+        150,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L3/S3/place_above",
+       "w": [
+        -1350,
+        150,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L3/S4/place",
+       "w": [
+        -950,
+        150,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L3/S4/place_above",
+       "w": [
+        -950,
+        150,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L3/S5/place",
+       "w": [
+        -1350,
+        -150,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L3/S5/place_above",
+       "w": [
+        -1350,
+        -150,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L3/S6/place",
+       "w": [
+        -950,
+        -150,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L3/S6/place_above",
+       "w": [
+        -950,
+        -150,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L3/S7/place",
+       "w": [
+        -1350,
+        -450,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L3/S7/place_above",
+       "w": [
+        -1350,
+        -450,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L3/S8/place",
+       "w": [
+        -950,
+        -450,
+        891
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L3/S8/place_above",
+       "w": [
+        -950,
+        -450,
+        1014
+       ],
+       "ok": true,
+       "layer": 3
+      },
+      {
+       "id": "pallet_B/L4/S1/place",
+       "w": [
+        -950,
+        -450,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L4/S1/place_above",
+       "w": [
+        -950,
+        -450,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L4/S2/place",
+       "w": [
+        -1350,
+        -450,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L4/S2/place_above",
+       "w": [
+        -1350,
+        -450,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L4/S3/place",
+       "w": [
+        -950,
+        -150,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L4/S3/place_above",
+       "w": [
+        -950,
+        -150,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L4/S4/place",
+       "w": [
+        -1350,
+        -150,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L4/S4/place_above",
+       "w": [
+        -1350,
+        -150,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L4/S5/place",
+       "w": [
+        -950,
+        150,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L4/S5/place_above",
+       "w": [
+        -950,
+        150,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L4/S6/place",
+       "w": [
+        -1350,
+        150,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L4/S6/place_above",
+       "w": [
+        -1350,
+        150,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L4/S7/place",
+       "w": [
+        -950,
+        450,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L4/S7/place_above",
+       "w": [
+        -950,
+        450,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L4/S8/place",
+       "w": [
+        -1350,
+        450,
+        1141
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L4/S8/place_above",
+       "w": [
+        -1350,
+        450,
+        1264
+       ],
+       "ok": true,
+       "layer": 4
+      },
+      {
+       "id": "pallet_B/L5/S1/place",
+       "w": [
+        -1350,
+        450,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L5/S1/place_above",
+       "w": [
+        -1350,
+        450,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L5/S2/place",
+       "w": [
+        -950,
+        450,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L5/S2/place_above",
+       "w": [
+        -950,
+        450,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L5/S3/place",
+       "w": [
+        -1350,
+        150,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L5/S3/place_above",
+       "w": [
+        -1350,
+        150,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L5/S4/place",
+       "w": [
+        -950,
+        150,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L5/S4/place_above",
+       "w": [
+        -950,
+        150,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L5/S5/place",
+       "w": [
+        -1350,
+        -150,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L5/S5/place_above",
+       "w": [
+        -1350,
+        -150,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L5/S6/place",
+       "w": [
+        -950,
+        -150,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L5/S6/place_above",
+       "w": [
+        -950,
+        -150,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L5/S7/place",
+       "w": [
+        -1350,
+        -450,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L5/S7/place_above",
+       "w": [
+        -1350,
+        -450,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L5/S8/place",
+       "w": [
+        -950,
+        -450,
+        1391
+       ],
+       "ok": true,
+       "layer": 5
+      },
+      {
+       "id": "pallet_B/L5/S8/place_above",
+       "w": [
+        -950,
+        -450,
+        1514
+       ],
+       "ok": true,
+       "layer": 5
+      }
+     ]
+    },
+    "released_by": "A. Keller",
+    "released_at": "2026-12-07T15:32:02.870Z"
+   },
+   "program_versions": [
+    {
+     "version": 1,
+     "part": "A",
+     "text": "# RCP 1 - neutral robot cell program. Units mm, deg, mm/s, s. Positions are TCP positions in the named frame.\nPROGRAM pal_cell-001_A\nCELL cell-001\nPART A\nGRIPPER fxcb300\nVERSION 1\nFRAME world 0 0 0 0\nFRAME infeed 150 941 800 90\nFRAME pallet_A 1550 -600 144 90\nFRAME pallet_B -1550 600 144 -90\nPOINT home world 0 941 1600\nPOINT clear world 0 753 1950\nPOINT pick_above infeed 200 150 370\nPOINT pick infeed 200 150 245\nPATTERN stack ON pallet_A,pallet_B LAYERS 5 PITCH 250 INTERLOCK mirror\nSLOT 1 150 200 90\nSLOT 2 150 600 90\nSLOT 3 450 200 90\nSLOT 4 450 600 90\nSLOT 5 750 200 90\nSLOT 6 750 600 90\nSLOT 7 1050 200 90\nSLOT 8 1050 600 90\nOFFSET place_above 0 0 120\nOFFSET place 0 0 -3\nPARAM speed_pick 250\nPARAM speed_place 150\nPARAM speed_travel 100\nPARAM vac_timeout 1\nSTEPS\n10 MOVEJ home\n20 WAIT part_present=1 TIMEOUT 30 ERR E-201\n30 MOVEJ pick_above\n40 MOVEL pick SPEED speed_pick\n50 SET vacuum=1\n60 WAIT vacuum_ok=1 TIMEOUT vac_timeout ERR E-101\n70 MOVEL pick_above\n80 MOVEJ clear\n90 MOVEJ slot+place_above\n100 MOVEL slot+place SPEED speed_place\n110 SET vacuum=0\n120 WAIT vacuum_ok=0 TIMEOUT 0.5 ERR E-103\n130 MOVEL slot+place_above\n140 NEXT slot ON_FULL pallet_change\n150 GOTO 20\nEND\n",
+     "released_by": "A. Keller",
+     "released_at": "2026-12-07T15:32:02.870Z"
+    }
+   ],
+   "events": [
+    {
+     "at": "2026-05-29T15:32:04.806Z",
+     "type": "concept_created",
+     "text": "Concept calculated: KUKA KR 40 PA with Schmalz FXCB area gripper 297x123 (cobot set)"
+    },
+    {
+     "at": "2026-05-29T16:32:04.806Z",
+     "type": "concept_released",
+     "by": "A. Keller",
+     "text": "Concept released by A. Keller (application engineer)"
+    },
+    {
+     "at": "2026-05-29T17:32:04.806Z",
+     "type": "program_released",
+     "by": "A. Keller",
+     "version": 1,
+     "text": "Program v1 for Part A (enquiry): 164 positions checked for reach and working area"
+    },
+    {
+     "at": "2026-06-10T15:32:04.806Z",
+     "type": "commissioned",
+     "text": "Cell in operation (demo: 180 days of invented stop history loaded, 46 stops)"
+    },
+    {
+     "at": "2026-12-07T15:32:07.858Z",
+     "type": "stop",
+     "stop": "cell-001-s001",
+     "text": "Stop E-101 at program step 60"
+    },
+    {
+     "at": "2026-12-07T15:32:24.159Z",
+     "type": "stop_resolved",
+     "stop": "cell-001-s001",
+     "by": "J. Braun",
+     "text": "E-101 resolved by J. Braun: foam on the gripper was worn, replaced it"
+    },
+    {
+     "at": "2026-12-07T16:16:42.722Z",
+     "type": "stop",
+     "stop": "cell-001-s002",
+     "text": "Stop E-101 at program step 60"
+    }
+   ],
+   "counters": {
+    "cycles": 1260000,
+    "cups_cycles": 0
+   },
+   "released": {
+    "by": "A. Keller",
+    "role": "application engineer",
+    "at": "2026-12-07T15:32:02.870Z",
+    "accepted_assumptions": [
+     {
+      "key": "dims",
+      "label": "Outer dimensions",
+      "value": "400 x 300 x 250",
+      "unit": "mm",
+      "changes_result": true
+     }
+    ]
+   },
+   "commissioned": {
+    "at": "2026-06-10T15:32:04.806Z",
+    "demo_history": true
+   }
+  }
+ },
+ "stops": {
+  "cell-001": [
+   {
+    "id": "cell-001-h0234",
+    "cell": "cell-001",
+    "days_ago": 175.332,
+    "code": "E-103",
+    "step": 120,
+    "signals": {
+     "air_bar": 5.9
+    },
+    "counters": {
+     "cycles": 32675,
+     "cups_cycles": 32675
+    },
+    "feats": {
+     "air": "ok",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {},
+    "note": "carton stuck to gripper, glue on top",
+    "by": "J. Weber",
+    "minutes": 4.9,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-06-15T07:34:00.006Z"
+   },
+   {
+    "id": "cell-001-h0214",
+    "cell": "cell-001",
+    "days_ago": 169.331,
+    "code": "E-401",
+    "step": 100,
+    "signals": {},
+    "counters": {
+     "cycles": 74680,
+     "cups_cycles": 74680
+    },
+    "feats": {
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "look_gripper_part": "yes",
+     "look_pallet": "no"
+    },
+    "note": "Karton hing noch am Greifer, entfernt",
+    "by": "S. Novak",
+    "minutes": 10.2,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-06-21T07:35:26.406Z"
+   },
+   {
+    "id": "cell-001-h0189",
+    "cell": "cell-001",
+    "days_ago": 156.022,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 34,
+     "air_bar": 6.3
+    },
+    "counters": {
+     "cycles": 167750,
+     "cups_cycles": 167750
+    },
+    "feats": {
+     "vac": "weak",
+     "air": "ok",
+     "cups": "old",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "look_cups": "yes",
+     "look_carton_skew": "no"
+    },
+    "note": "quittiert, lief wieder",
+    "by": "T. Brandt",
+    "minutes": 14.6,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-07-04T15:00:24.006Z"
+   },
+   {
+    "id": "cell-001-h0190",
+    "cell": "cell-001",
+    "days_ago": 156,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 19,
+     "air_bar": 6.1
+    },
+    "counters": {
+     "cycles": 168000,
+     "cups_cycles": 168000
+    },
+    "feats": {
+     "vac": "weak",
+     "air": "ok",
+     "cups": "old",
+     "prog_change": "no",
+     "repeat": "yes"
+    },
+    "checks": {
+     "look_carton_skew": "no",
+     "look_carton_top": "no"
+    },
+    "note": "Sauger gewechselt",
+    "by": "J. Weber",
+    "minutes": 13.1,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-07-04T15:32:04.806Z"
+   },
+   {
+    "id": "cell-001-h0224",
+    "cell": "cell-001",
+    "days_ago": 152.631,
+    "code": "E-201",
+    "step": 20,
+    "signals": {},
+    "counters": {
+     "cycles": 191586,
+     "cups_cycles": 23586
+    },
+    "feats": {
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "look_upstream_run": "yes",
+     "look_upstream_jam": "yes"
+    },
+    "note": "jam on the feeding conveyor, cleared",
+    "by": "T. Brandt",
+    "minutes": 11.8,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-07-08T00:23:26.406Z"
+   },
+   {
+    "id": "cell-001-h0216",
+    "cell": "cell-001",
+    "days_ago": 142.846,
+    "code": "E-301",
+    "step": null,
+    "signals": {},
+    "counters": {
+     "cycles": 260077,
+     "cups_cycles": 92077
+    },
+    "feats": {
+     "repeat": "no"
+    },
+    "checks": {},
+    "note": "Tür war nicht richtig zu",
+    "by": "J. Weber",
+    "minutes": 5.5,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-07-17T19:13:50.406Z"
+   },
+   {
+    "id": "cell-001-h0221",
+    "cell": "cell-001",
+    "days_ago": 137.146,
+    "code": "E-301",
+    "step": null,
+    "signals": {},
+    "counters": {
+     "cycles": 299975,
+     "cups_cycles": 131975
+    },
+    "feats": {
+     "repeat": "no"
+    },
+    "checks": {
+     "look_door": "yes"
+    },
+    "note": "Tür war nicht richtig zu",
+    "by": "S. Novak",
+    "minutes": 8.2,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-07-23T12:01:50.406Z"
+   },
+   {
+    "id": "cell-001-h0228",
+    "cell": "cell-001",
+    "days_ago": 130.236,
+    "code": "E-201",
+    "step": 20,
+    "signals": {},
+    "counters": {
+     "cycles": 348350,
+     "cups_cycles": 180350
+    },
+    "feats": {
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {},
+    "note": "jam on the feeding conveyor, cleared",
+    "by": "T. Brandt",
+    "minutes": 8,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-07-30T09:52:14.406Z"
+   },
+   {
+    "id": "cell-001-h0191",
+    "cell": "cell-001",
+    "days_ago": 130.161,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 30,
+     "air_bar": 5.9
+    },
+    "counters": {
+     "cycles": 348750,
+     "cups_cycles": 180750
+    },
+    "feats": {
+     "vac": "weak",
+     "air": "ok",
+     "cups": "old",
+     "prog_change": "yes",
+     "repeat": "no"
+    },
+    "checks": {
+     "look_carton_top": "no",
+     "look_cups": "yes"
+    },
+    "note": "no idea, restarted",
+    "by": "J. Weber",
+    "minutes": 12.3,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-07-30T11:40:14.406Z"
+   },
+   {
+    "id": "cell-001-h0192",
+    "cell": "cell-001",
+    "days_ago": 130.143,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 42,
+     "air_bar": 6.4
+    },
+    "counters": {
+     "cycles": 349000,
+     "cups_cycles": 181000
+    },
+    "feats": {
+     "vac": "almost",
+     "air": "ok",
+     "cups": "old",
+     "prog_change": "no",
+     "repeat": "yes"
+    },
+    "checks": {
+     "look_carton_skew": "no",
+     "look_carton_top": "no"
+    },
+    "note": "new suction cups fitted",
+    "by": "M. Kaya",
+    "minutes": 12.7,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-07-30T12:06:09.606Z"
+   },
+   {
+    "id": "cell-001-h0207",
+    "cell": "cell-001",
+    "days_ago": 130.062,
+    "code": "E-102",
+    "step": 90,
+    "signals": {
+     "vacuum_kpa": 20,
+     "air_bar": 6
+    },
+    "counters": {
+     "cycles": 349568,
+     "cups_cycles": 568
+    },
+    "feats": {
+     "vac": "weak",
+     "air": "ok",
+     "cups": "fresh",
+     "prog_change": "yes",
+     "repeat": "yes"
+    },
+    "checks": {
+     "listen_hiss": "no",
+     "look_carton_top": "no"
+    },
+    "note": "Geschwindigkeit reduziert für schwere Variante (Techniker)",
+    "by": "T. Brandt",
+    "minutes": 57.6,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-07-30T14:02:48.006Z"
+   },
+   {
+    "id": "cell-001-h0213",
+    "cell": "cell-001",
+    "days_ago": 128.634,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 2,
+     "air_bar": 6.4
+    },
+    "counters": {
+     "cycles": 359561,
+     "cups_cycles": 10561
+    },
+    "feats": {
+     "vac": "none",
+     "air": "ok",
+     "cups": "fresh",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "listen_hiss": "no",
+     "look_carton_top": "no"
+    },
+    "note": "Karton verdreht, neu ausgerichtet",
+    "by": "J. Weber",
+    "minutes": 5.9,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-08-01T00:19:07.206Z"
+   },
+   {
+    "id": "cell-001-h0203",
+    "cell": "cell-001",
+    "days_ago": 125.957,
+    "code": "E-201",
+    "step": 20,
+    "signals": {},
+    "counters": {
+     "cycles": 378304,
+     "cups_cycles": 29304
+    },
+    "feats": {
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "look_sensor_led": "no",
+     "look_upstream_jam": "yes"
+    },
+    "note": "Stau vor der Zelle, Kartons verklemmt, gelöst",
+    "by": "A. Rossi",
+    "minutes": 11.7,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-08-03T16:34:00.006Z"
+   },
+   {
+    "id": "cell-001-h0219",
+    "cell": "cell-001",
+    "days_ago": 122.77,
+    "code": "E-201",
+    "step": 20,
+    "signals": {},
+    "counters": {
+     "cycles": 400611,
+     "cups_cycles": 51611
+    },
+    "feats": {
+     "prog_change": "no",
+     "repeat": "yes"
+    },
+    "checks": {
+     "look_upstream_jam": "no",
+     "look_sensor_led": "no"
+    },
+    "note": "Zuführband stand, Vormaschine neu gestartet",
+    "by": "M. Kaya",
+    "minutes": 5.8,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-08-06T21:03:16.806Z"
+   },
+   {
+    "id": "cell-001-h0231",
+    "cell": "cell-001",
+    "days_ago": 118.456,
+    "code": "E-103",
+    "step": 120,
+    "signals": {
+     "air_bar": 6.1
+    },
+    "counters": {
+     "cycles": 430807,
+     "cups_cycles": 81807
+    },
+    "feats": {
+     "air": "ok",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "look_gripper_part": "no"
+    },
+    "note": "blow-off valve stuck, replaced by tech",
+    "by": "J. Weber",
+    "minutes": 80.1,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-08-11T04:35:26.406Z"
+   },
+   {
+    "id": "cell-001-h0225",
+    "cell": "cell-001",
+    "days_ago": 114.03,
+    "code": "E-201",
+    "step": 20,
+    "signals": {},
+    "counters": {
+     "cycles": 461790,
+     "cups_cycles": 112790
+    },
+    "feats": {
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {},
+    "note": "Stau vor der Zelle, Kartons verklemmt, gelöst",
+    "by": "S. Novak",
+    "minutes": 9,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-08-15T14:48:52.806Z"
+   },
+   {
+    "id": "cell-001-h0193",
+    "cell": "cell-001",
+    "days_ago": 107.451,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 21,
+     "air_bar": 6
+    },
+    "counters": {
+     "cycles": 507750,
+     "cups_cycles": 158750
+    },
+    "feats": {
+     "vac": "weak",
+     "air": "ok",
+     "cups": "old",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "listen_hiss": "no",
+     "look_carton_top": "no"
+    },
+    "note": "lief nach Reset wieder",
+    "by": "S. Novak",
+    "minutes": 17,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-08-22T04:42:38.406Z"
+   },
+   {
+    "id": "cell-001-h0194",
+    "cell": "cell-001",
+    "days_ago": 107.429,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 33,
+     "air_bar": 6.2
+    },
+    "counters": {
+     "cycles": 508000,
+     "cups_cycles": 159000
+    },
+    "feats": {
+     "vac": "weak",
+     "air": "ok",
+     "cups": "old",
+     "prog_change": "no",
+     "repeat": "yes"
+    },
+    "checks": {
+     "look_carton_skew": "no",
+     "look_cups": "yes"
+    },
+    "note": "Sauger gewechselt",
+    "by": "J. Weber",
+    "minutes": 17,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-08-22T05:14:19.206Z"
+   },
+   {
+    "id": "cell-001-h0205",
+    "cell": "cell-001",
+    "days_ago": 102.854,
+    "code": "E-102",
+    "step": 80,
+    "signals": {
+     "vacuum_kpa": 4,
+     "air_bar": 6.4
+    },
+    "counters": {
+     "cycles": 540021,
+     "cups_cycles": 32021
+    },
+    "feats": {
+     "vac": "none",
+     "air": "ok",
+     "cups": "fresh",
+     "prog_change": "no",
+     "repeat": "yes"
+    },
+    "checks": {},
+    "note": "vacuum hose fitting leaking, tech fixed",
+    "by": "S. Novak",
+    "minutes": 75.8,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-08-26T19:02:19.206Z"
+   },
+   {
+    "id": "cell-001-h0204",
+    "cell": "cell-001",
+    "days_ago": 100.844,
+    "code": "E-401",
+    "step": 100,
+    "signals": {},
+    "counters": {
+     "cycles": 554094,
+     "cups_cycles": 46094
+    },
+    "feats": {
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "look_gripper_part": "no",
+     "look_damage": "no"
+    },
+    "note": "Stapel gekippt, neu aufgesetzt",
+    "by": "T. Brandt",
+    "minutes": 14.7,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-08-28T19:16:43.206Z"
+   },
+   {
+    "id": "cell-001-h0218",
+    "cell": "cell-001",
+    "days_ago": 100.117,
+    "code": "E-102",
+    "step": 70,
+    "signals": {
+     "vacuum_kpa": 16,
+     "air_bar": 6.1
+    },
+    "counters": {
+     "cycles": 559183,
+     "cups_cycles": 51183
+    },
+    "feats": {
+     "vac": "weak",
+     "air": "ok",
+     "cups": "fresh",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "listen_hiss": "yes",
+     "look_carton_top": "no"
+    },
+    "note": "Schlauch am Greifer undicht, Techniker getauscht",
+    "by": "M. Kaya",
+    "minutes": 69.9,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-08-29T12:43:36.006Z"
+   },
+   {
+    "id": "cell-001-h0201",
+    "cell": "cell-001",
+    "days_ago": 90.057,
+    "code": "E-601",
+    "step": null,
+    "signals": {},
+    "counters": {
+     "cycles": 629603,
+     "cups_cycles": 121603
+    },
+    "feats": {
+     "repeat": "no"
+    },
+    "checks": {},
+    "note": "Antriebsregler Achse 2 getauscht (Service)",
+    "by": "S. Novak",
+    "minutes": 56.8,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-09-08T14:10:00.006Z"
+   },
+   {
+    "id": "cell-001-h0220",
+    "cell": "cell-001",
+    "days_ago": 85.088,
+    "code": "E-102",
+    "step": 70,
+    "signals": {
+     "vacuum_kpa": 29,
+     "air_bar": 6.3
+    },
+    "counters": {
+     "cycles": 664386,
+     "cups_cycles": 156386
+    },
+    "feats": {
+     "vac": "weak",
+     "air": "ok",
+     "cups": "old",
+     "prog_change": "no",
+     "repeat": "yes"
+    },
+    "checks": {
+     "listen_hiss": "yes",
+     "look_carton_top": "no"
+    },
+    "note": "Schlauch am Greifer undicht, Techniker getauscht",
+    "by": "J. Weber",
+    "minutes": 65.4,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-09-13T13:25:21.606Z"
+   },
+   {
+    "id": "cell-001-h0211",
+    "cell": "cell-001",
+    "days_ago": 84.881,
+    "code": "E-201",
+    "step": 20,
+    "signals": {},
+    "counters": {
+     "cycles": 665833,
+     "cups_cycles": 157833
+    },
+    "feats": {
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {},
+    "note": "Lichtschranke am Anschlag verschmutzt, gereinigt",
+    "by": "A. Rossi",
+    "minutes": 8.8,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-09-13T18:23:26.406Z"
+   },
+   {
+    "id": "cell-001-h0209",
+    "cell": "cell-001",
+    "days_ago": 81.946,
+    "code": "E-401",
+    "step": 100,
+    "signals": {},
+    "counters": {
+     "cycles": 686377,
+     "cups_cycles": 178377
+    },
+    "feats": {
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {},
+    "note": "pallet not against the stops, pushed back",
+    "by": "S. Novak",
+    "minutes": 9.5,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-09-16T16:49:50.406Z"
+   },
+   {
+    "id": "cell-001-h0195",
+    "cell": "cell-001",
+    "days_ago": 80.014,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 26,
+     "air_bar": 6.3
+    },
+    "counters": {
+     "cycles": 699750,
+     "cups_cycles": 191750
+    },
+    "feats": {
+     "vac": "weak",
+     "air": "ok",
+     "cups": "old",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "look_carton_top": "no",
+     "look_cups": "yes"
+    },
+    "note": "quittiert, lief wieder",
+    "by": "A. Rossi",
+    "minutes": 12.9,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-09-18T15:11:55.206Z"
+   },
+   {
+    "id": "cell-001-h0196",
+    "cell": "cell-001",
+    "days_ago": 80,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 44,
+     "air_bar": 6.3
+    },
+    "counters": {
+     "cycles": 700000,
+     "cups_cycles": 192000
+    },
+    "feats": {
+     "vac": "almost",
+     "air": "ok",
+     "cups": "old",
+     "prog_change": "no",
+     "repeat": "yes"
+    },
+    "checks": {},
+    "note": "Schaum verschlissen, neu",
+    "by": "M. Kaya",
+    "minutes": 15.5,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-09-18T15:32:04.806Z"
+   },
+   {
+    "id": "cell-001-h0210",
+    "cell": "cell-001",
+    "days_ago": 75.864,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 18,
+     "air_bar": 6.1
+    },
+    "counters": {
+     "cycles": 728951,
+     "cups_cycles": 28951
+    },
+    "feats": {
+     "vac": "weak",
+     "air": "ok",
+     "cups": "fresh",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "look_carton_top": "yes",
+     "look_cups": "no"
+    },
+    "note": "Karton lag schief am Anschlag, gerade gerückt",
+    "by": "A. Rossi",
+    "minutes": 10.8,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-09-22T18:47:55.206Z"
+   },
+   {
+    "id": "cell-001-h0206",
+    "cell": "cell-001",
+    "days_ago": 66.093,
+    "code": "E-103",
+    "step": 120,
+    "signals": {
+     "air_bar": 5.9
+    },
+    "counters": {
+     "cycles": 797348,
+     "cups_cycles": 97348
+    },
+    "feats": {
+     "air": "ok",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {},
+    "note": "Abblasventil schaltet nicht, Techniker getauscht",
+    "by": "T. Brandt",
+    "minutes": 75.4,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-10-02T13:18:09.606Z"
+   },
+   {
+    "id": "cell-001-h0223",
+    "cell": "cell-001",
+    "days_ago": 63.265,
+    "code": "E-201",
+    "step": 20,
+    "signals": {},
+    "counters": {
+     "cycles": 817146,
+     "cups_cycles": 117146
+    },
+    "feats": {
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "look_upstream_jam": "yes",
+     "look_sensor_led": "no"
+    },
+    "note": "Stau vor der Zelle, Kartons verklemmt, gelöst",
+    "by": "S. Novak",
+    "minutes": 11.1,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-10-05T09:10:28.806Z"
+   },
+   {
+    "id": "cell-001-h0202",
+    "cell": "cell-001",
+    "days_ago": 62.463,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 17,
+     "air_bar": 4.2
+    },
+    "counters": {
+     "cycles": 822761,
+     "cups_cycles": 122761
+    },
+    "feats": {
+     "vac": "weak",
+     "air": "low",
+     "cups": "fresh",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {},
+    "note": "box twisted at stop, realigned",
+    "by": "M. Kaya",
+    "minutes": 10.7,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-10-06T04:25:21.606Z"
+   },
+   {
+    "id": "cell-001-h0233",
+    "cell": "cell-001",
+    "days_ago": 57.511,
+    "code": "E-601",
+    "step": null,
+    "signals": {},
+    "counters": {
+     "cycles": 857424,
+     "cups_cycles": 157424
+    },
+    "feats": {
+     "repeat": "no"
+    },
+    "checks": {},
+    "note": "Antriebsregler Achse 2 getauscht (Service)",
+    "by": "A. Rossi",
+    "minutes": 82.7,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-10-11T03:16:14.406Z"
+   },
+   {
+    "id": "cell-001-h0197",
+    "cell": "cell-001",
+    "days_ago": 55.016,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 17,
+     "air_bar": 6.3
+    },
+    "counters": {
+     "cycles": 874750,
+     "cups_cycles": 174750
+    },
+    "feats": {
+     "vac": "weak",
+     "air": "ok",
+     "cups": "old",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "look_carton_skew": "no",
+     "listen_hiss": "no"
+    },
+    "note": "lief nach Reset wieder",
+    "by": "S. Novak",
+    "minutes": 15.5,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-10-13T15:09:02.406Z"
+   },
+   {
+    "id": "cell-001-h0198",
+    "cell": "cell-001",
+    "days_ago": 55,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 27,
+     "air_bar": 6.2
+    },
+    "counters": {
+     "cycles": 875000,
+     "cups_cycles": 175000
+    },
+    "feats": {
+     "vac": "weak",
+     "air": "ok",
+     "cups": "old",
+     "prog_change": "no",
+     "repeat": "yes"
+    },
+    "checks": {
+     "look_cups": "yes",
+     "look_carton_top": "no"
+    },
+    "note": "Schaum verschlissen, neu",
+    "by": "J. Weber",
+    "minutes": 12.3,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-10-13T15:32:04.806Z"
+   },
+   {
+    "id": "cell-001-h0212",
+    "cell": "cell-001",
+    "days_ago": 48.58,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 25,
+     "air_bar": 3.9
+    },
+    "counters": {
+     "cycles": 919938,
+     "cups_cycles": 44938
+    },
+    "feats": {
+     "vac": "weak",
+     "air": "low",
+     "cups": "fresh",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "look_cups": "yes",
+     "listen_hiss": "no"
+    },
+    "note": "Druckluft nur 4,2 bar, Absperrhahn war halb zu",
+    "by": "S. Novak",
+    "minutes": 4.8,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-10-20T01:36:52.806Z"
+   },
+   {
+    "id": "cell-001-h0215",
+    "cell": "cell-001",
+    "days_ago": 37.182,
+    "code": "E-301",
+    "step": null,
+    "signals": {},
+    "counters": {
+     "cycles": 999729,
+     "cups_cycles": 124729
+    },
+    "feats": {
+     "repeat": "no"
+    },
+    "checks": {
+     "look_door": "no"
+    },
+    "note": "door not fully closed, shut it properly",
+    "by": "M. Kaya",
+    "minutes": 6.5,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-10-31T11:10:00.006Z"
+   },
+   {
+    "id": "cell-001-h0217",
+    "cell": "cell-001",
+    "days_ago": 36.307,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 4,
+     "air_bar": 6.3
+    },
+    "counters": {
+     "cycles": 1005850,
+     "cups_cycles": 130850
+    },
+    "feats": {
+     "vac": "none",
+     "air": "ok",
+     "cups": "fresh",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {},
+    "note": "Deckel nass und eingedrückt, raus",
+    "by": "A. Rossi",
+    "minutes": 9.4,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-11-01T08:10:00.006Z"
+   },
+   {
+    "id": "cell-001-h0230",
+    "cell": "cell-001",
+    "days_ago": 36.177,
+    "code": "E-302",
+    "step": null,
+    "signals": {},
+    "counters": {
+     "cycles": 1006758,
+     "cups_cycles": 131758
+    },
+    "feats": {
+     "repeat": "no"
+    },
+    "checks": {
+     "panel_pallet_ack": "yes",
+     "look_curtain_object": "no"
+    },
+    "note": "Palettenwechsel nicht quittiert",
+    "by": "S. Novak",
+    "minutes": 5.1,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-11-01T11:17:12.006Z"
+   },
+   {
+    "id": "cell-001-h0232",
+    "cell": "cell-001",
+    "days_ago": 33.801,
+    "code": "E-401",
+    "step": 100,
+    "signals": {},
+    "counters": {
+     "cycles": 1023395,
+     "cups_cycles": 148395
+    },
+    "feats": {
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "look_damage": "no",
+     "look_pallet": "yes"
+    },
+    "note": "Palette verrutscht, an Anschlag geschoben",
+    "by": "M. Kaya",
+    "minutes": 6.9,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-11-03T20:18:38.406Z"
+   },
+   {
+    "id": "cell-001-h0226",
+    "cell": "cell-001",
+    "days_ago": 26.164,
+    "code": "E-301",
+    "step": null,
+    "signals": {},
+    "counters": {
+     "cycles": 1076852,
+     "cups_cycles": 201852
+    },
+    "feats": {
+     "repeat": "yes"
+    },
+    "checks": {},
+    "note": "Tür war nicht richtig zu",
+    "by": "J. Weber",
+    "minutes": 6.5,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-11-11T11:35:55.206Z"
+   },
+   {
+    "id": "cell-001-h0199",
+    "cell": "cell-001",
+    "days_ago": 24.59,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 29,
+     "air_bar": 5.9
+    },
+    "counters": {
+     "cycles": 1087750,
+     "cups_cycles": 212750
+    },
+    "feats": {
+     "vac": "weak",
+     "air": "ok",
+     "cups": "old",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "look_carton_skew": "no",
+     "look_carton_top": "no"
+    },
+    "note": "lief nach Reset wieder",
+    "by": "M. Kaya",
+    "minutes": 17.1,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-11-13T01:22:28.806Z"
+   },
+   {
+    "id": "cell-001-h0200",
+    "cell": "cell-001",
+    "days_ago": 24.571,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 43,
+     "air_bar": 6.1
+    },
+    "counters": {
+     "cycles": 1088000,
+     "cups_cycles": 213000
+    },
+    "feats": {
+     "vac": "almost",
+     "air": "ok",
+     "cups": "old",
+     "prog_change": "no",
+     "repeat": "yes"
+    },
+    "checks": {
+     "look_cups": "yes",
+     "look_carton_skew": "no"
+    },
+    "note": "Schaum verschlissen, neu",
+    "by": "J. Weber",
+    "minutes": 18.7,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-11-13T01:49:50.406Z"
+   },
+   {
+    "id": "cell-001-h0222",
+    "cell": "cell-001",
+    "days_ago": 18.377,
+    "code": "E-201",
+    "step": 20,
+    "signals": {},
+    "counters": {
+     "cycles": 1131364,
+     "cups_cycles": 43364
+    },
+    "feats": {
+     "prog_change": "no",
+     "repeat": "yes"
+    },
+    "checks": {
+     "look_upstream_run": "no",
+     "look_upstream_jam": "yes"
+    },
+    "note": "jam on the feeding conveyor, cleared",
+    "by": "T. Brandt",
+    "minutes": 5.9,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-11-19T06:29:12.006Z"
+   },
+   {
+    "id": "cell-001-h0227",
+    "cell": "cell-001",
+    "days_ago": 18.194,
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 44,
+     "air_bar": 5.9
+    },
+    "counters": {
+     "cycles": 1132641,
+     "cups_cycles": 44641
+    },
+    "feats": {
+     "vac": "almost",
+     "air": "ok",
+     "cups": "fresh",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {},
+    "note": "vacuum switch filter blocked, tech cleaned it",
+    "by": "A. Rossi",
+    "minutes": 82.4,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-11-19T10:52:43.206Z"
+   },
+   {
+    "id": "cell-001-h0208",
+    "cell": "cell-001",
+    "days_ago": 17.995,
+    "code": "E-102",
+    "step": 80,
+    "signals": {
+     "vacuum_kpa": 43,
+     "air_bar": 6.2
+    },
+    "counters": {
+     "cycles": 1134036,
+     "cups_cycles": 46036
+    },
+    "feats": {
+     "vac": "almost",
+     "air": "ok",
+     "cups": "fresh",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "checks": {
+     "look_carton_top": "yes",
+     "look_cups": "no"
+    },
+    "note": "Karton oben aufgerissen, aussortiert",
+    "by": "S. Novak",
+    "minutes": 7.4,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-11-19T15:39:16.806Z"
+   },
+   {
+    "id": "cell-001-h0229",
+    "cell": "cell-001",
+    "days_ago": 13.112,
+    "code": "E-302",
+    "step": null,
+    "signals": {},
+    "counters": {
+     "cycles": 1168217,
+     "cups_cycles": 80217
+    },
+    "feats": {
+     "repeat": "no"
+    },
+    "checks": {
+     "look_curtain_object": "yes",
+     "panel_pallet_ack": "no"
+    },
+    "note": "stretch film in the light curtain, taken out",
+    "by": "T. Brandt",
+    "minutes": 3.7,
+    "program_version": 1,
+    "status": "resolved",
+    "at": "2026-11-24T12:50:48.006Z"
+   },
+   {
+    "id": "cell-001-s001",
+    "cell": "cell-001",
+    "at": "2026-12-07T15:32:07.858Z",
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 31,
+     "air_bar": 6.2
+    },
+    "counters": {
+     "cycles": 1260000,
+     "cups_cycles": 172000
+    },
+    "program_version": 1,
+    "answers": {
+     "look_carton_skew": "no"
+    },
+    "status": "resolved",
+    "feats": {
+     "vac": "weak",
+     "air": "ok",
+     "cups": "old",
+     "prog_change": "no",
+     "repeat": "no"
+    },
+    "note": "foam on the gripper was worn, replaced it",
+    "by": "J. Braun",
+    "role": "operator",
+    "minutes": 12,
+    "checks": {
+     "look_carton_skew": "no"
+    },
+    "resolved_at": "2026-12-07T15:32:24.159Z",
+    "cause": "cup_worn",
+    "cause_source": "note",
+    "matched": "foam on the gripper was worn, replaced"
+   },
+   {
+    "id": "cell-001-s002",
+    "cell": "cell-001",
+    "at": "2026-12-07T16:16:42.722Z",
+    "code": "E-101",
+    "step": 60,
+    "signals": {
+     "vacuum_kpa": 31,
+     "air_bar": 6.2
+    },
+    "counters": {
+     "cycles": 1260000,
+     "cups_cycles": 0
+    },
+    "program_version": 1,
+    "answers": {},
+    "status": "open",
+    "feats": {
+     "vac": "weak",
+     "air": "ok",
+     "cups": "fresh",
+     "prog_change": "no",
+     "repeat": "yes"
+    }
+   }
+  ]
+ },
+ "learned_causes": {},
+ "seq": 2,
+ "trim": {
+  "version": 2,
+  "part": {
+   "id": "BMP-T838",
+   "name": "Bumper from text",
+   "family": "front-bumper-911",
+   "laminate_mm": 4,
+   "outline": {
+    "L": 1700,
+    "W": 520,
+    "r": 80
+   },
+   "features": [
+    {
+     "id": "grille",
+     "type": "slot",
+     "cx": -60,
+     "cy": 0,
+     "len": 620,
+     "wid": 150,
+     "r": 30
+    },
+    {
+     "id": "intake_l",
+     "type": "slot",
+     "cx": -70,
+     "cy": -560,
+     "len": 230,
+     "wid": 150,
+     "r": 25
+    },
+    {
+     "id": "intake_r",
+     "type": "slot",
+     "cx": -70,
+     "cy": 560,
+     "len": 230,
+     "wid": 150,
+     "r": 25
+    },
+    {
+     "id": "plate_l",
+     "type": "hole",
+     "cx": 130,
+     "cy": -110,
+     "d": 8
+    },
+    {
+     "id": "plate_r",
+     "type": "hole",
+     "cx": 130,
+     "cy": 110,
+     "d": 8
+    }
+   ]
+  },
+  "released": {
+   "by": "M. Weber",
+   "role": "technician",
+   "at": "2026-12-07T15:31:33.548Z"
+  },
+  "events": [
+   {
+    "at": "2026-12-07T15:31:33.548Z",
+    "type": "trim_variant_released",
+    "by": "M. Weber",
+    "version": 2,
+    "part": "BMP-T838",
+    "from_part": "BMP-A",
+    "changed_elements": [
+     "PLUNGE_Z",
+     "FEED_CUT",
+     "BLOCK intake_l",
+     "BLOCK intake_r",
+     "BLOCK tow"
+    ]
+   }
+  ]
+ }
+}
